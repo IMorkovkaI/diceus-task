@@ -1,0 +1,78 @@
+{
+  "accounts": [
+    {"id":"namex","name":"NAMEX Tech Solutions","segment":"Large Enterprise","line":"D&O Liability","broker":"Willis Towers","renewalDate":"2025-04-16","premium":2300000,"ratedPremium":2800000,"lossRatio":32,"appetite":"High","status":"Active","triage":180,"winnability":82,"address":"88 Mission Street\nSan Francisco, CA 94105","accountNumber":"54218","underwriter":"Sam Masters"},
+    {"id":"alliance","name":"Alliance Healthcare Systems","segment":"Mid-Market","line":"Medical Malpractice","broker":"Aon Risk","renewalDate":"2025-06-30","premium":1700000,"ratedPremium":1900000,"lossRatio":38,"appetite":"Medium","status":"Under review","triage":165,"winnability":70,"address":"110 Summit Avenue\nMinneapolis, MN 55403","accountNumber":"54271","underwriter":"Ana Killian"},
+    {"id":"maritime","name":"Maritime Logistics Corp","segment":"Shipping/Logistics","line":"Marine Cargo","broker":"Marsh McLennan","renewalDate":"2025-09-05","premium":875000,"ratedPremium":920000,"lossRatio":25,"appetite":"High","status":"Active","triage":182,"winnability":82,"address":"425 Harbor Boulevard, Suite 300\nSeattle, WA 98104","accountNumber":"54383","underwriter":"Kate Johnson"},
+    {"id":"greenfield","name":"GreenField Energy Ltd","segment":"Energy Sector","line":"Environmental Liability","broker":"Aon Risk","renewalDate":"2025-07-22","premium":1200000,"ratedPremium":1400000,"lossRatio":67,"appetite":"Cautious","status":"Under review","triage":158,"winnability":50,"address":"420 East Main Street\nAustin, TX 78701","accountNumber":"54402","underwriter":"Patrick Devenport"},
+    {"id":"northstar","name":"NorthStar Financial Group","segment":"Financial Services","line":"D&O Liability","broker":"Willis Towers","renewalDate":"2025-08-15","premium":1420000,"ratedPremium":1540000,"lossRatio":41,"appetite":"Medium","status":"Under review","triage":161,"winnability":67,"address":"52 Beacon Street\nBoston, MA 02108","accountNumber":"54511","underwriter":"Ana Killian"},
+    {"id":"quantum","name":"QuantumTech Industries","segment":"Manufacturing","line":"Product Liability","broker":"Marsh McLennan","renewalDate":"2025-10-12","premium":985000,"ratedPremium":1035000,"lossRatio":29,"appetite":"High","status":"Active","triage":174,"winnability":78,"address":"17 Innovation Drive\nPortland, OR 97201","accountNumber":"54529","underwriter":"Arthur Roberts"}
+  ],
+  "goals": [
+    {"id":"portfolio-loss","label":"Portfolio loss ratio target","kind":"loss","value":48.2,"target":55},
+    {"id":"retention","label":"Renewal retention","kind":"retention","value":88,"target":88,"min":85,"max":90},
+    {"id":"business","label":"New business target","kind":"business","value":8100000,"target":12000000},
+    {"id":"gwp","label":"Annual GWP target","kind":"gwp","value":28400000,"target":42000000}
+  ],
+  "news": [
+    {"id":"cyber","title":"Rate hardening in Cyber market - +15% YoY","tone":"red"},
+    {"id":"marine","title":"New capacity entering Marine market","tone":"yellow"},
+    {"id":"environment","title":"Environmental regulatory changes in CA","tone":"blue"}
+  ],
+  "workQueue": [
+    {"id":"w01","originator":"Sam Masters","accountId":"namex","line":"Cyber Liability","type":"Underwriter Referral","status":"New","created":"2025-04-16","tab":"assigned"},
+    {"id":"w02","originator":"Annalise Willis","accountId":"maritime","line":"Marine Cargo","type":"Underwriter Referral","status":"New","created":"2025-04-20","tab":"assigned"},
+    {"id":"w03","originator":"Patrick Devenport","accountId":"greenfield","line":"Environmental","type":"Loss Control Request","status":"New","created":"2025-04-16","tab":"assigned"},
+    {"id":"w04","originator":"Ana Killian","accountId":"northstar","line":"D&O Liability","type":"Underwriter Referral","status":"Pending Review","created":"2025-04-22","tab":"assigned"},
+    {"id":"w05","originator":"Ana Killian","accountId":"alliance","line":"Medical Malpractice","type":"Email","status":"Completed","created":"2025-04-28","tab":"assigned"},
+    {"id":"w06","originator":"Me","accountId":"quantum","line":"Product Liability","type":"Email","status":"Completed","created":"2025-04-20","tab":"assigned"},
+    {"id":"w07","originator":"Sam Masters","accountId":"namex","type":"Submission Review","status":"New","created":"2025-04-25","tab":"assigned"},
+    {"id":"w08","originator":"Kate Johnson","accountId":"maritime","type":"Loss Control Request","status":"New","created":"2025-04-26","tab":"assigned"},
+    {"id":"w09","originator":"Ana Killian","accountId":"alliance","type":"Policy Renewal","status":"Pending Review","created":"2025-04-26","tab":"assigned"},
+    {"id":"w10","originator":"Patrick Devenport","accountId":"greenfield","type":"Email","status":"New","created":"2025-04-27","tab":"assigned"},
+    {"id":"w11","originator":"Ana Killian","accountId":"northstar","type":"Quote Request","status":"New","created":"2025-04-27","tab":"assigned"},
+    {"id":"w12","originator":"Arthur Roberts","accountId":"quantum","type":"Submission Review","status":"New","created":"2025-04-28","tab":"assigned"},
+    {"id":"w13","originator":"Kate Johnson","accountId":"maritime","type":"Loss Control Request","status":"Pending Review","created":"2025-04-19","tab":"review"},
+    {"id":"w14","originator":"Sam Masters","accountId":"namex","type":"Quote Request","status":"Pending Review","created":"2025-04-20","tab":"review"},
+    {"id":"w15","originator":"Ana Killian","accountId":"alliance","type":"Underwriter Referral","status":"Pending Review","created":"2025-04-22","tab":"review"},
+    {"id":"w16","originator":"Patrick Devenport","accountId":"greenfield","type":"Submission Review","status":"Pending Review","created":"2025-04-23","tab":"review"},
+    {"id":"w17","originator":"Ana Killian","accountId":"northstar","type":"Policy Renewal","status":"Pending Review","created":"2025-04-24","tab":"review"},
+    {"id":"w18","originator":"Arthur Roberts","accountId":"quantum","type":"Email","status":"Pending Review","created":"2025-04-25","tab":"review"},
+    {"id":"w19","originator":"Kate Johnson","accountId":"maritime","type":"Policy Renewal","status":"Pending Review","created":"2025-04-26","tab":"review"},
+    {"id":"w20","originator":"Sam Masters","accountId":"namex","type":"Submission Review","status":"Pending Review","created":"2025-04-28","tab":"review"},
+    {"id":"w21","originator":"Ana Killian","accountId":"northstar","type":"Underwriter Referral","status":"New","created":"2025-04-21","tab":"referrals"},
+    {"id":"w22","originator":"Kate Johnson","accountId":"maritime","type":"Underwriter Referral","status":"Pending Review","created":"2025-04-24","tab":"referrals"},
+    {"id":"w23","originator":"Sam Masters","accountId":"namex","type":"Underwriter Referral","status":"New","created":"2025-04-26","tab":"referrals"}
+  ],
+  "policies": [
+    {"id":"cargo","accountId":"maritime","policyNo":"17030212","lob":"Marine Cargo","effective":"2026-06-30","expiration":"2027-06-30","status":"Active","expiringTech":587500,"originalPremium":605000,"renewalToTech":610000,"renewalTech":620000,"premium":625000,"rateChange":3.3,"lossRatio":22,"insuredValue":42000000},
+    {"id":"general","accountId":"maritime","policyNo":"4631092","lob":"General Liability","effective":"2026-06-30","expiration":"2027-06-30","status":"Active","expiringTech":160000,"originalPremium":165000,"renewalToTech":170000,"renewalTech":172500,"premium":175000,"rateChange":6.1,"lossRatio":55,"insuredValue":12500000},
+    {"id":"workers","accountId":"maritime","policyNo":"9182371","lob":"Workers Comp","effective":"","expiration":"","status":"Pending","expiringTech":0,"originalPremium":0,"renewalToTech":73500,"renewalTech":75000,"premium":75000,"rateChange":0,"lossRatio":null,"insuredValue":5000000},
+    {"id":"umbrella","accountId":"maritime","policyNo":"5274936","lob":"Umbrella","effective":"2026-03-13","expiration":"2027-03-13","status":"Active","expiringTech":245000,"originalPremium":250000,"renewalToTech":267500,"renewalTech":270000,"premium":275000,"supplemental":true,"rateChange":10,"lossRatio":78,"insuredValue":18000000}
+  ],
+  "maritimeDetail": {
+    "propertyPremium":64829.83,
+    "attention":[
+      {"title":"Marine Survey Required","description":"Scheduled for 06/12/2025","action":"Review details link"},
+      {"title":"Loss Control Complete","description":"Last inspection: 02/15/2025","action":"View report"},
+      {"title":"Claims Review Required","description":"3 open claims // $245,000 TTL","action":"View claims"}
+    ],
+    "metrics":{"lossRatio":25,"lossRatioTarget":42,"premiumGrowth":12.4,"annualPremium":123000000,"annualPremiumTarget":150000000,"exposure":[{"label":"Marine Cargo","value":71.4},{"label":"General Liability","value":20},{"label":"Workers Comp","value":8.6}]},
+    "status":"Issue",
+    "compliance":["KYC verification","Required Documentation","Regulatory approval","Financial Verification"],
+    "winnability":{
+      "score":82,"history":[61,68,66,73,74,68,77,77,82],"marketAverage":68,"topCompetitor":88,
+      "increasing":[{"label":"Brokers relationship","value":28},{"label":"Loss history","value":22},{"label":"Industry growth","value":16},{"label":"Multiline opportunity","value":11}],
+      "decreasing":[{"label":"Premium pricing","value":-24},{"label":"Total exposure","value":-18},{"label":"Loss ratio trend","value":-13},{"label":"Market competition","value":-5}],
+      "recommendations":[
+        {"id":"discount","title":"Offer 5% premium discount in exchange for 3-year commitment","body":"Historical win rate increases 24% with multi-year commitments. Current pricing is 12% above market average. This approach would strengthen retention while maintaining adequate profitability.","applied":false},
+        {"id":"controls","title":"Propose risk control services for cargo handling procedures","body":"Can potentially reduce loss ratio by 15–20% based on similar maritime accounts in your portfolio. Specific focus on loading/unloading operations would address the most frequent claim scenarios.","applied":false}
+      ]
+    },
+    "communications":[
+      {"id":"auto-renewal","title":"Policy Renewal - Auto Insurance 5/15/25","author":"Michael Roberts","date":"2025-04-05","badge":"NEW","body":"Hello Arthur, I'm reaching out regarding the upcoming auto policy renewal for Real Estate Group, LLC. The current policy expires on 6/30/2024. Would you like to review coverage options before proceeding with the renewal? I’ve attached the current policy details and premium breakdown for your reference.","files":["Current policy","Premium breakdown","Renewal schedule"]},
+      {"id":"workers-quote","title":"New Quote Request - Workers Comp Insurance","author":"Sarah Chen","date":"2025-04-05","badge":"NEW","body":"Hi Arthur, Real Estate Group has expressed interest in adding workers compensation coverage to their insurance portfolio. I've completed the initial risk assessment based on the payroll records and site survey. Please review the attached documents before we prepare the quote.","files":["Risk assessment","Payroll summary","Site survey"]},
+      {"id":"submission","title":"Fwd: New Submission - BPM Real Estate - EFF 4/1/24","author":"Joshua Dunmire","date":"2025-03-25","badge":"Responded","body":"Arthur, attached please find our submission for the above mentioned applicant. We have reviewed the coverage requirements and confirmed the requested effective date.","files":[]},
+      {"id":"new-business","title":"New Business: BPM Real Estate Group, LLC","author":"Isabel Kreller","date":"2025-02-28","body":"Hello Arthur, I am pleased to present you with a submission on this client's upcoming renewal. Please review the attached information so we can discuss terms with the broker.","files":["Submission","Coverage schedule","Loss summary","Property locations","Broker notes"]}
+    ]
+  }
+}
