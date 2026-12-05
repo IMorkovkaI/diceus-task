@@ -1,59 +1,57 @@
-# DiceusTask
+# Underwriting workspace
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.8.
+Arthur starts the day with 12 assigned tasks. The Dashboard shows his work queue, portfolio targets, market news, and accounts. Open **Maritime Logistics Corp** to follow a renewal from the account summary down to its policies and broker correspondence.
 
-## Development server
+[GitHub repository](https://github.com/IMorkovkaI/diceus-task)
 
-To start a local development server, run:
+## Run it locally
 
-```bash
-ng serve
+Use Node.js 22.12 or newer in the 22.x line. The lockfile pins Angular and Angular CLI to 21.2.8.
+
+```sh
+npm ci
+npm run start:api
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Leave the API running. In a second terminal, start Angular.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```sh
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open [the local Dashboard](http://localhost:4200/dashboard). The development server proxies `/api` to the mock server on port 3001. A fresh browser session starts from `mock/seed.json`. Edits survive a page reload and a server restart. A separate browser profile gets its own copy. The local server keeps changes in the ignored `.angular/mock-api` directory.
 
-```bash
-ng generate --help
+## Walk through a renewal
+
+1. Search for **Maritime** in My accounts. Change the status or sort order and reload. The URL keeps the same view. The browser’s Back button takes you back to it after opening the account.
+2. Open **Maritime Logistics Corp**. In the bottom Policies table, use the action at the end of the Marine Cargo row to edit its renewal premium. The editor checks the policy number for duplicates and the expiration date against the effective date. Saving updates the summary card and table total.
+3. In Communication, open an attachment or reply to a renewal message. Reopen the thread after reloading to see the reply.
+4. Open **AR** in the top-right corner and switch to **Viewer**. You can still read the account. Editing requires the underwriter role, including when you open an editor URL directly.
+
+## Where the state lives
+
+The two feature routes load independently. A resolver fetches account details before the Account page opens. Angular Signals suit local state such as the open dialog, selected message, and derived policy totals. Dashboard filters, sorting, queue tabs, grouping, and pagination live in the URL so someone can bookmark a particular view.
+
+Typed data-access services own the HTTP calls. RxJS `switchMap` cancels superseded queries. `shareReplay` shares reads, and writes invalidate the affected records. A mock authorization interceptor attaches the chosen role and turns request errors into visible feedback. A failed policy save restores the previous values and leaves the draft in the dialog for another attempt.
+
+The local API uses `json-server`. The Vercel function uses the same seed and request handlers with a private Blob store. An HTTP-only cookie identifies each reviewer’s dataset. Conditional writes preserve edits made in different tabs. The role switch is a demonstration of routing and permissions, suitable for fictional account data.
+
+## Run the checks
+
+```sh
+npm run lint
+npm test
+npm run build
+npx playwright install chromium
+npm run e2e
 ```
 
-## Building
+`npm test` runs Angular Testing Library/Vitest and the Node API tests. Playwright starts the app and mock server when needed. It captures the Dashboard and Account at 1920, 820, and 390 px and keeps traces for failed tests. The pull-request workflow runs the same checks.
 
-To build the project run:
+## Design choices and remaining work
 
-```bash
-ng build
-```
+The two reference SVGs determine the desktop layout. Manrope supplies the typeface because the references contain outlined lettering. The small-screen layout stacks panels and gives wide tables their own scroll region. Account totals are calculated from the records, so editing a policy changes the displayed figures. [Design notes](docs/design.md)
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Quick actions create work items or attach a document for review. The Broker, Organization, and Admin destinations are disabled because their screens fall outside the assignment. A production rollout would need authenticated users and a real policy system in place of the demo role and seeded API.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+OpenAI Codex helped inspect the supplied PDF and SVGs, implement the Angular components and API, write tests, and draft this README. Playwright and Chromium supplied the browser checks and screenshot captures.
