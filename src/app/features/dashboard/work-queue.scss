@@ -1,0 +1,15 @@
+@use 'table';
+.queue-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.queue-tabs { display: flex; gap: 6px; margin: .85rem 0 1.5rem; overflow-x: auto; padding: 3px; margin-inline: -3px; }
+.queue-tabs button { white-space: nowrap; padding: 5px 15px; background: #0c0f17; border: 0; border-radius: 24px; color: var(--text); font-size: clamp(13px, .83vw, 16px); }
+.queue-tabs [aria-selected='true'] { background: var(--blue); color: white; }
+.queue-table { min-width: 720px; }
+.queue-table td { height: clamp(52px, 3.18vw, 61px); }
+.queue-table :is(td, th):first-child { padding-left: clamp(8px, .72vw, 14px); }
+.origin { display: flex; align-items: center; gap: .45rem; }
+.initials { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(135deg,#142650,#1e40af); font-size: .8rem; color: white; }
+@media (min-width: 1200px) and (max-width: 1550px) {
+  .queue-table { min-width: 615px; }
+  .queue-table td, .queue-table th { padding-inline: 5px; }
+  .queue-table td { font-size: 13px; }
+}

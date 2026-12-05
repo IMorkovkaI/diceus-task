@@ -1,0 +1,40 @@
+<div class="page-width dashboard">
+  <h1 class="sr-only">Dashboard</h1>
+  @if (overview().data; as data) {
+    <div class="dashboard-grid">
+      <app-work-queue id="work-queue" class="dash-card queue-card" [items]="data.workQueue" [tab]="queue()" [page]="queuePage()"
+        (tabChange)="change({queue: $event === 'assigned' ? null : $event, queuePage: null})"
+        (pageChange)="change({queuePage: $event === 1 ? null : $event})" (details)="showDetails($event)" />
+      <app-portfolio-goals id="portfolio-goals" class="dash-card goals-card" [goals]="data.goals" />
+      <section class="dash-card quick-card"><h2>Quick actions</h2>
+        <div class="quick-buttons">@for (option of actions; track option) {
+          <button type="button" class="quick-button" [disabled]="!session.canEdit()" (click)="chooseAction(option)">{{option}}</button>
+        }</div>
+      </section>
+      <section class="dash-card news-card"><h2>Market intelligence</h2>
+        <ul>@for (item of data.news; track item.id) {
+          <li><i aria-hidden="true" [attr.data-tone]="item.tone"></i><span>{{item.title}}</span></li>
+        } @empty {<li>No market updates yet.</li>}</ul>
+      </section>
+    </div>
+  } @else if (overview().status === 'failed') {
+    <div class="dash-card load-state" role="alert">The work queue and portfolio could not load. <button type="button" (click)="overviewRetry.next()">Retry</button></div>
+  } @else {<div class="dash-card load-state" role="status">Loading dashboard…</div>}
+  <app-accounts-table id="my-accounts" class="dash-card accounts-card" [query]="query()" [result]="accounts().data"
+    [editable]="session.canEdit()" [group]="group()" [loading]="accounts().status === 'loading'" [failed]="accounts().status === 'failed'"
+    (retry)="accountRetry.next()" (changeQuery)="change($event)" (add)="chooseAction('New account')" />
+</div>
+@if (action(); as activeAction) {
+  <app-dashboard-action [action]="activeAction" (closed)="action.set(null)" (saved)="saved($event)" />
+}
+<dialog #detailDialog aria-labelledby="work-detail-title" (close)="selected.set(null)">
+  @if (selected(); as item) {
+    <header><h2 id="work-detail-title">{{item.type}}</h2><button type="button" class="dismiss" aria-label="Close work item" (click)="detailDialog.close()">×</button></header>
+    <dl><dt>Account</dt><dd><a [routerLink]="['/accounts',item.accountId]">{{item.account}}</a></dd>
+      <dt>Originator</dt><dd>{{item.originator}}</dd><dt>Line</dt><dd>{{item.line}}</dd>
+      <dt>Status</dt><dd>{{item.status}}</dd><dt>Created</dt><dd>{{item.created | date:'MM/dd/yyyy'}}</dd>
+    </dl>
+    @if (item.details) {<p>{{item.details}}</p>}
+    @if (item.attachment; as attachment) {<button type="button" (click)="download(item)">Download {{attachment.name}}</button>}
+  }
+</dialog>

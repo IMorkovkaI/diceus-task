@@ -1,0 +1,21 @@
+dialog {
+  background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:1.5rem;
+  padding:clamp(1.15rem,3vw,2rem);width:min(30rem,calc(100vw - 2rem));max-height:85dvh;
+  box-shadow:0 24px 100px #0008;overflow:auto;
+}
+dialog::backdrop {background:#080b14bd}
+dialog {
+header,footer {display:flex;align-items:center;gap:.75rem;justify-content:space-between}
+h2 {margin:0;font-size:1.5rem;letter-spacing:-.03em} header {margin-bottom:1.25rem}
+form,label {display:grid;gap:.4rem} form {gap:1rem}
+label {font-size:.875rem;color:var(--text)}
+input,select,textarea {background:var(--canvas);border:1px solid var(--border);border-radius:.5rem;padding:.65rem .8rem;color:var(--text);width:100%;font:inherit}
+textarea {resize:vertical}
+button {border:1px solid var(--border);color:var(--text);background:var(--panel-raised);border-radius:2rem;padding:.4rem .8rem;cursor:pointer;font:inherit}
+.primary {background:var(--blue);color:white;border-color:transparent}
+button:disabled {opacity:.55;cursor:default}
+.dismiss {padding:0;width:30px;height:30px;font-size:1.25rem}
+.hint,small {color:var(--muted);margin:0;font-size:.875rem}
+.error {color:#ffd184;font-size:.85rem;margin:0}
+footer {justify-content:flex-end;margin-top:.25rem}
+}

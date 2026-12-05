@@ -1,0 +1,82 @@
+<div class="accounts-heading">
+  <h2>My accounts</h2>
+  <input type="search" class="search" aria-label="Search my accounts" placeholder="Search" [formControl]="search" />
+  <div class="toolbar">
+    <button type="button" class="outline" aria-controls="account-settings" [attr.aria-expanded]="expanded() === 'filter'" [class.active]="filtersActive()" (click)="toggle('filter')">Filter</button>
+    <button type="button" class="outline" aria-controls="account-settings" [attr.aria-expanded]="expanded() === 'sort'" [class.active]="!!query().sort" (click)="toggle('sort')">Sort</button>
+    <button type="button" class="outline" aria-controls="account-settings" [attr.aria-expanded]="expanded() === 'group'" [class.active]="!!group()" (click)="toggle('group')">Group</button>
+    <button type="button" class="primary" [disabled]="!editable()" (click)="add.emit()">+ New</button>
+  </div>
+</div>
+<div id="account-settings">
+  @switch (expanded()) {
+    @case ('filter') {
+      <div class="settings">
+        <label>Status<select #status [value]="query().status" (change)="update('status', status.value)">
+          <option value="">All statuses</option><option>Active</option><option>Under review</option>
+        </select></label>
+        <label>Appetite<select #appetite [value]="query().appetite" (change)="update('appetite', appetite.value)">
+          <option value="">All appetites</option><option>High</option><option>Medium</option><option>Cautious</option>
+        </select></label>
+        <label>Line<input #line type="search" [value]="query().line" placeholder="e.g. Marine Cargo" (change)="update('line', line.value)" (keydown.enter)="update('line', line.value)" /></label>
+        <button type="button" class="outline" (click)="clear()">Clear filters</button>
+      </div>
+    }
+    @case ('sort') {
+      <div class="settings">
+        <label>Sort accounts by<select #sort [value]="query().sort" (change)="update('sort', sort.value)">
+          <option value="">Default order</option>@for (option of sorts; track option.key) {<option [value]="option.key">{{option.label}}</option>}
+        </select></label>
+        <label>Direction<select #direction [value]="query().direction" (change)="update('direction', direction.value)">
+          <option value="asc">Ascending</option><option value="desc">Descending</option>
+        </select></label>
+        <label>Rows per page<select #size [value]="query().pageSize" (change)="update('pageSize', size.value)">
+          <option value="4">4</option><option value="8">8</option><option value="12">12</option><option value="24">24</option>
+        </select></label>
+      </div>
+    }
+    @case ('group') {
+      <div class="settings"><label>Group this page by<select #groupBy [value]="group()" (change)="update('group', groupBy.value)">
+        <option value="">No grouping</option><option value="status">Status</option><option value="line">Line</option>
+      </select></label></div>
+    }
+  }
+</div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="My accounts table" [attr.aria-busy]="loading()">
+  <table class="accounts-table">
+    <caption class="sr-only">My accounts</caption>
+    <thead><tr>
+      <th>Account name/type</th><th>Line</th><th>Broker</th><th>Renewal date</th><th>Premium</th><th>Rated premium</th><th>Loss ratio</th><th>Appetite</th><th>Status</th><th>Triage</th><th>Winnability</th><th><span class="sr-only">Open account</span></th>
+    </tr></thead>
+    <tbody>
+      @if (loading()) {<tr><td class="empty" colspan="12" role="status">Loading accounts…</td></tr>}
+      @else if (failed()) {<tr><td class="empty" colspan="12" role="alert">Accounts could not load. <button class="outline" type="button" (click)="retry.emit()">Retry</button></td></tr>}
+      @else if (!result()?.items?.length) {<tr><td class="empty" colspan="12">No accounts match this view. <button class="outline" type="button" (click)="clear()">Reset search and filters</button></td></tr>}
+      @else {
+        @for (group of rows(); track group.key) {
+          @if (group.key) {<tr><th class="group-title" colspan="12">{{group.key}}</th></tr>}
+          @for (account of group.items; track account.id) {
+            <tr>
+              <td><a [routerLink]="['/accounts', account.id]">{{account.name}}</a><small>{{account.segment}}</small></td>
+              <td>{{account.line}}</td><td>{{account.broker}}</td><td>{{account.renewalDate | date:'MM/dd/yyyy'}}</td>
+              <td class="premium">{{account.premium | compactUsd}}</td><td>{{account.ratedPremium | compactUsd}}</td>
+              <td><span class="loss" [attr.data-color]="account.lossRatio >= 60 ? 'red' : account.lossRatio >= 35 ? 'amber' : 'green'">{{account.lossRatio}}%</span></td>
+              <td><span class="appetite">{{account.appetite}}</span></td>
+              <td><span class="status"><i [attr.data-color]="account.status.toLowerCase() === 'active' ? 'green' : 'blue'"></i>{{account.status}}</span></td>
+              <td><span class="triage">{{account.triage}}</span></td>
+              <td><span class="winnability"><i aria-hidden="true">●●●●</i>{{scoreLabel(account.winnability)}}</span></td>
+              <td><a class="more" [routerLink]="['/accounts', account.id]" [attr.aria-label]="'Open ' + account.name">⋮</a></td>
+            </tr>
+          }
+        }
+      }
+    </tbody>
+  </table>
+</div>
+@if (!loading() && !failed() && (totalPages() > 1 || query().page > 1)) {
+  <nav class="pager accounts-pager" aria-label="Account pages">
+    <button type="button" [disabled]="query().page <= 1" aria-label="Previous accounts page" (click)="changeQuery.emit({page: query().page - 1})">‹</button>
+    <span>Page {{query().page}} of {{totalPages()}}</span>
+    <button type="button" [disabled]="query().page >= totalPages()" aria-label="Next accounts page" (click)="changeQuery.emit({page: query().page + 1})">›</button>
+  </nav>
+}

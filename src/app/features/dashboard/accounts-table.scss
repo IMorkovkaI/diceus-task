@@ -1,0 +1,35 @@
+@use 'table';
+.accounts-heading, .toolbar, .settings { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.accounts-heading { gap: 10px 12px; margin-bottom: 20px; }
+.accounts-heading h2 { margin-right: 8px; }
+.search { flex: 0 1 250px; min-width: 0; width: 100%; }
+.search, .settings input, .settings select { color: var(--text); background: #232838; border-radius: 18px; border: 1px solid transparent; padding: 3px 12px; height: 30px; font-size: .9rem; }
+.outline, .primary { display: inline-flex; justify-content: center; align-items: center; gap: 5px; color: #78aeff; background: transparent; border: 1px solid var(--blue); border-radius: 18px; min-height: 28px; padding: 1px 14px; }
+.toolbar button { min-width: clamp(66px,5.25vw,100px); font-size: .95rem; }
+.primary, .outline.active { background: var(--blue); border-color: transparent; color: white; }
+.primary:disabled { opacity: .5; }
+.settings { padding: 12px; margin-bottom: 16px; border: 1px solid var(--border); border-radius: 12px; }
+.settings label { display: grid; gap: 4px; font-size: .8rem; }
+.settings select, .settings input { border-color: var(--border); }
+.settings button { align-self: end; }
+.accounts-table { min-width: 1230px; }
+.accounts-table td { height: clamp(52px,3.15vw,61px); }
+.accounts-table td:first-child, .accounts-table th:first-child { padding-left: clamp(12px,1.3vw,25px); }
+.premium { color: #67a6ff; font-weight: 600; }
+.appetite, .loss, .triage, .winnability { display: inline-flex; align-items: center; justify-content: center; border-radius: 25px; padding: 3px 9px; white-space: nowrap; }
+.appetite, .loss { font-weight: 600; font-size: .7rem; }
+.appetite { min-width: 72px; background: #273556; color: #eff5ff; text-transform: uppercase; }
+.loss[data-color='red'] { background: var(--red); color: white; }
+.loss[data-color='green'] { background: #288954; color: white; }
+.loss[data-color='amber'] { background: var(--amber); color: #212a38; }
+.triage, .winnability { color: #73adff; border: 1px solid #4679c3; font-size: .7rem; }
+.winnability { gap: .35rem; padding-inline: 7px; }
+.winnability i { letter-spacing: .03em; color: var(--blue); font-size: .78rem; font-style: normal; }
+.group-title { background: var(--panel-raised); color: var(--text); font-size: .8rem; }
+.accounts-pager { margin-top: 9px; }
+@media (max-width: 580px) {
+  .accounts-heading { align-items: stretch; }
+  .accounts-heading h2, .search { flex-basis: 100%; }
+  .toolbar { gap: 5px; }
+  .toolbar button { flex: 1; min-width: 52px; padding-inline: 8px; }
+}
