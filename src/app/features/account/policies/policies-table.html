@@ -1,0 +1,140 @@
+<div class="surface table-shell">
+  <div class="acc-toolbar">
+    <input
+      #search
+      type="search"
+      class="acc-search"
+      placeholder="Search"
+      aria-label="Search policies"
+      (input)="query.set(search.value)"
+    />
+    <button
+      class="acc-pill"
+      type="button"
+      [attr.aria-expanded]="filterOpen()"
+      (click)="filterOpen.set(!filterOpen())"
+    >
+      Filter
+    </button>
+    <button
+      class="acc-pill"
+      type="button"
+      [attr.aria-pressed]="grouped()"
+      (click)="grouped.set(!grouped())"
+    >
+      Group
+    </button>
+    @if (session.canEdit()) {
+      <a class="acc-pill create" [routerLink]="['/accounts', accountId(), 'policies', 'new']"
+        >+ New policy</a
+      >
+    }
+    @if (filterOpen()) {
+      <label
+        >Status
+        <select #s class="acc-select" [value]="status()" (change)="status.set(s.value)">
+          <option value="">All statuses</option>
+          <option>Active</option>
+          <option>Pending</option>
+          <option>Expired</option>
+        </select></label
+      >
+    }
+  </div>
+  <div class="scroll-table" role="region" aria-label="Policies table" tabindex="0">
+    <table>
+      <caption class="sr-only">
+        Account policies and renewal totals
+      </caption>
+      <thead>
+        <tr>
+          @for (head of headings; track head) {
+            <th scope="col">{{ head }}</th>
+          }
+          <th scope="col"><span class="sr-only">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (group of groups(); track group.label) {
+          @if (group.label) {
+            <tr>
+              <th class="group" colspan="12">{{ group.label }}</th>
+            </tr>
+          }
+          @for (p of group.rows; track p.id) {
+            <tr>
+              <th scope="row">
+                <span class="line"
+                  ><i [attr.data-tone]="policyIcon(p.lob)"
+                    ><app-icon [name]="policyIcon(p.lob)" [size]="15" /></i
+                  >{{ p.lob }}</span
+                ><small>{{ p.policyNo }}</small>
+              </th>
+              <td>{{ p.effective ? (p.effective | date: 'M/d/yyyy') : 'Pending' }}</td>
+              <td>{{ p.expiration ? (p.expiration | date: 'M/d/yyyy') : 'Pending' }}</td>
+              <td>
+                <span class="dot" [class.pending]="p.status === 'Pending'"></span>{{ p.status }}
+              </td>
+              @for (
+                n of [p.expiringTech, p.originalPremium, p.renewalToTech, p.renewalTech, p.premium];
+                track $index
+              ) {
+                <td>{{ n | currency: 'USD' : 'symbol' : '1.0-2' }}</td>
+              }
+              <td [class.rate-high]="p.rateChange > 5">
+                {{ p.originalPremium ? (p.rateChange | number: '1.1-1') + '%' : 'N/A' }}
+              </td>
+              <td>
+                @if (p.lossRatio !== null) {
+                  <span
+                    class="loss"
+                    [class.medium]="p.lossRatio >= 35"
+                    [class.high]="p.lossRatio >= 65"
+                    >{{ p.lossRatio }}%</span
+                  >
+                } @else {
+                  N/A
+                }
+              </td>
+              <td>
+                @if (session.canEdit()) {
+                  <a
+                    class="edit"
+                    [attr.aria-label]="'Edit ' + p.lob + ' policy'"
+                    [routerLink]="['/accounts', accountId(), 'policies', p.id, 'edit']"
+                    ><app-icon name="more" [size]="16"
+                  /></a>
+                }
+              </td>
+            </tr>
+          }
+        }
+        @if (!filtered().length) {
+          <tr>
+            <td colspan="12">No policies match this view.</td>
+          </tr>
+        }
+      </tbody>
+      <tfoot>
+        <tr>
+          <th colspan="4" scope="row">Total ({{ filtered().length }})</th>
+          @for (
+            n of [
+              totals().expiringTech,
+              totals().originalPremium,
+              totals().renewalToTech,
+              totals().renewalTech,
+              totals().premium,
+            ];
+            track $index
+          ) {
+            <td>{{ n | currency: 'USD' : 'symbol' : '1.0-2' }}</td>
+          }
+          <td>{{ totals().rate === null ? 'N/A' : (totals().rate | number: '1.1-1') + '%' }}</td>
+          <td>{{ totals().loss === null ? 'N/A' : (totals().loss | number: '1.1-1') + '%' }}</td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>

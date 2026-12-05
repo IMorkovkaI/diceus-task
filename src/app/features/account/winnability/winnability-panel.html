@@ -1,0 +1,148 @@
+@let a = account();
+@let w = a.winnability;
+<div class="surface detail-layout">
+  <nav aria-label="Account detail sections" class="detail-nav">
+    <div [class.selected]="group() === 'Decision Support'">
+      <button
+        (click)="selectGroup('Decision Support')"
+        [attr.aria-expanded]="group() === 'Decision Support'"
+      >
+        Decision Support <span>4</span>
+      </button>
+      @if (group() === 'Decision Support') {
+        <div class="subnav">
+          @for (option of options; track option) {
+            <button
+              (click)="section.set(option)"
+              [attr.aria-current]="section() === option ? 'true' : null"
+            >
+              {{ option }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+    <div [class.selected]="group() === 'Risk Assessment'">
+      <button (click)="selectGroup('Risk Assessment')">Risk Assessment <span>6</span></button>
+    </div>
+    <div [class.selected]="group() === 'Documents and Compliance'">
+      <button (click)="selectGroup('Documents and Compliance')">
+        Documents and Compliance <span>2</span>
+      </button>
+    </div>
+  </nav>
+  <div class="detail-body">
+    <h3 id="winnability-title">{{ section() }}</h3>
+    @if (section() === 'Winnability') {
+      <div class="score-grid">
+        <section class="win-card">
+          <h4>Overall Score</h4>
+          <div class="score">
+            <strong>{{ w.score }}%</strong>
+            <span class="score-badge"><b aria-hidden="true">●●●●</b> {{ strength(w.score) }}</span>
+          </div>
+        </section>
+        <section class="win-card">
+          <h4>Historical trend</h4>
+          @if (w.history.length) {
+            <svg
+              viewBox="0 0 300 60"
+              preserveAspectRatio="none"
+              role="img"
+              [attr.aria-label]="'Winnability trend: ' + w.history.join(', ') + ' percent'"
+            >
+              <polyline
+                [attr.points]="points()"
+                fill="none"
+                stroke="var(--acc-blue)"
+                stroke-width="3"
+                vector-effect="non-scaling-stroke"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <div class="axis">
+              <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>Now</span>
+            </div>
+          } @else {
+            <p class="muted">No trend data yet.</p>
+          }
+        </section>
+        <section class="win-card">
+          <h4>Position</h4>
+          @for (
+            p of [
+              { label: 'Your score', value: w.score },
+              { label: 'Market avg', value: w.marketAverage },
+              { label: 'Top competitor', value: w.topCompetitor },
+            ];
+            track p.label
+          ) {
+            <div class="position">
+              <div><i class="win-bar" [style.width.%]="p.value"></i></div>
+              <span>{{ p.label }}: {{ p.value }}%</span>
+            </div>
+          }
+        </section>
+      </div>
+      <app-winnability-factors [increasing]="w.increasing" [decreasing]="w.decreasing" />
+      <section class="win-card recommendations">
+        <h4><app-icon name="sparkles" [size]="26" /> AI-Powered Recommendations</h4>
+        @for (rec of w.recommendations; track rec.id) {
+          <div class="rec">
+            <div>
+              <strong>{{ rec.title }}</strong>
+              <p>{{ rec.body }}</p>
+            </div>
+            <button
+              (click)="apply(rec.id)"
+              [disabled]="rec.applied || pending().has(rec.id) || !session.canEdit()"
+              [attr.aria-label]="(rec.applied ? 'Applied: ' : 'Apply: ') + rec.title"
+            >
+              {{ rec.applied ? 'Applied' : pending().has(rec.id) ? 'Applying…' : 'Apply' }}
+            </button>
+          </div>
+        } @empty {
+          <p class="muted">No recommendations yet.</p>
+        }
+        <div class="feedback" aria-live="polite">{{ feedback() }}</div>
+      </section>
+    } @else {
+      <div class="win-card detail-alt">
+        @switch (section()) {
+          @case ('Exposure Review & Suggested Coverage') {
+            <h4>Exposure by line</h4>
+            @for (e of a.metrics.exposure; track e.label) {
+              <p>{{ e.label }} · {{ e.value }}%</p>
+            }
+          }
+          @case ('Portfolio Strategy Alignment') {
+            <h4>Portfolio performance</h4>
+            <p>Premium growth · {{ a.metrics.premiumGrowth }}%</p>
+            <p>
+              Loss ratio · {{ a.metrics.lossRatio }}% against a {{ a.metrics.lossRatioTarget }}%
+              target
+            </p>
+          }
+          @case ('Broker Analytics') {
+            <h4>{{ a.broker }}</h4>
+            <p>Underwriter · {{ a.underwriter }}</p>
+            <p>Winnability · {{ w.score }}%</p>
+          }
+          @case ('Risk Assessment') {
+            <h4>Factors affecting this account</h4>
+            @for (f of w.decreasing; track f.label) {
+              <p>{{ f.label }} · −{{ Math.abs(f.value) }}%</p>
+            }
+          }
+          @default {
+            <h4>Verified documents</h4>
+            @for (item of a.compliance; track item) {
+              <p>{{ item }}</p>
+            }
+          }
+        }
+      </div>
+    }
+  </div>
+</div>

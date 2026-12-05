@@ -1,0 +1,46 @@
+<div class="page-width account-workspace">
+  @if (store.detail(); as a) {
+    <app-account-header [account]="a" (details)="show($event)" />
+    <app-account-metrics
+      [account]="a"
+      (details)="show($event)"
+      (factors)="win.focus(); win.scrollIntoView()"
+    />
+    <app-account-coverage [account]="a" [summaries]="store.summaries()" (details)="show($event)" />
+    <section #win tabindex="-1" aria-labelledby="details-title" class="detail-block">
+      <h2 id="details-title">Account Details</h2>
+      <app-winnability-panel [account]="a" />
+    </section>
+    <section aria-labelledby="communication-title" class="communication-block">
+      <h2 id="communication-title">Communication</h2>
+      <app-account-communications [messages]="a.communications" />
+    </section>
+    <section aria-labelledby="policies-title" class="policies-block">
+      <h2 id="policies-title">Policies</h2>
+      <app-policies-table [policies]="a.policies" [accountId]="a.id" />
+    </section>
+  } @else if (store.state() === 'error') {
+    <section class="surface missing">
+      <h1>Account unavailable</h1>
+      <p>We couldn’t load this account.</p>
+      <button class="acc-button" (click)="retry()">Try again</button>
+      <a routerLink="/dashboard">Back to Dashboard</a>
+    </section>
+  } @else {
+    <p class="surface missing" role="status">Loading account…</p>
+  }
+  <dialog #infoDialog aria-labelledby="account-info-label" class="acc-dialog">
+    <div class="dialog-heading">
+      <h2 id="account-info-label">{{ info().title }}</h2>
+      <button class="dialog-close" aria-label="Close details" (click)="infoDialog.close()">
+        ×
+      </button>
+    </div>
+    @for (line of info().lines; track $index) {
+      <p>{{ line }}</p>
+    } @empty {
+      <p>No records yet.</p>
+    }
+  </dialog>
+  <router-outlet />
+</div>

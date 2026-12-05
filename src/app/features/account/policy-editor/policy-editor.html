@@ -1,0 +1,110 @@
+<dialog
+  #editor
+  class="acc-dialog"
+  aria-labelledby="editor-title"
+  (cancel)="$event.preventDefault(); close()"
+>
+  <div class="dialog-heading">
+    <h2 id="editor-title">
+      {{ missing ? 'Policy unavailable' : previous ? 'Edit policy' : 'New policy' }}
+    </h2>
+    <button
+      type="button"
+      class="dialog-close"
+      aria-label="Close policy editor"
+      (click)="close()"
+      [disabled]="saving()"
+    >
+      ×
+    </button>
+  </div>
+  @if (missing) {
+    <p>This policy could not be found in the account.</p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="save()" [attr.aria-busy]="saving()">
+      <fieldset [disabled]="saving()">
+        <label
+          >Policy number<input
+            type="text"
+            formControlName="policyNo"
+            maxlength="60"
+            required
+            aria-describedby="policy-number-help"
+            [attr.aria-invalid]="form.controls.policyNo.touched && form.controls.policyNo.invalid"
+        /></label>
+        <div id="policy-number-help" aria-live="polite">
+          @if (form.controls.policyNo.pending) {
+            Checking policy number…
+          } @else if (form.controls.policyNo.hasError('duplicate')) {
+            This policy number is already in use.
+          } @else if (form.controls.policyNo.hasError('checkUnavailable')) {
+            Could not check this number.
+            <button
+              class="acc-link"
+              type="button"
+              (click)="form.controls.policyNo.updateValueAndValidity()"
+            >
+              Retry check
+            </button>
+          } @else if (form.controls.policyNo.touched && form.controls.policyNo.invalid) {
+            Enter a policy number using letters, numbers, underscores, or hyphens.
+          }
+        </div>
+        <label
+          >Line of business<input type="text" formControlName="lob" maxlength="120" required
+        /></label>
+        @if (form.controls.lob.touched && form.controls.lob.invalid) {
+          <small>Enter the line of business.</small>
+        }
+        <label
+          >Renewal premium ($)<input
+            type="number"
+            step="0.01"
+            min="0.01"
+            formControlName="premium"
+            required
+        /></label>
+        @if (form.controls.premium.touched && form.controls.premium.invalid) {
+          <small>Enter a premium greater than zero.</small>
+        }
+        <label
+          >Status<select formControlName="status">
+            <option>Active</option>
+            <option>Pending</option>
+            <option>Expired</option>
+          </select></label
+        >
+        <div class="dates">
+          <label>Effective date<input formControlName="effective" type="date" /></label
+          ><label>Expiration date<input formControlName="expiration" type="date" /></label>
+        </div>
+        @if (
+          form.controls.effective.touched ||
+          form.controls.expiration.touched ||
+          form.controls.status.touched
+        ) {
+          @if (form.hasError('datesRequired')) {
+            <small>Enter both dates. Pending policies may leave both blank.</small>
+          }
+          @if (form.hasError('dateOrder')) {
+            <small>Expiration must come after the effective date.</small>
+          }
+        }
+      </fieldset>
+      @if (feedback()) {
+        <p role="alert">{{ feedback() }}</p>
+      }
+      <div class="editor-actions">
+        <button type="button" class="acc-pill" (click)="close()" [disabled]="saving()">
+          Cancel</button
+        ><button
+          type="submit"
+          class="acc-button"
+          [disabled]="form.status !== 'VALID' || saving() || !session.canEdit()"
+        >
+          {{ saving() ? 'Saving…' : 'Save policy' }}
+        </button>
+      </div>
+    </form>
+  }
+</dialog>

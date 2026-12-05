@@ -1,0 +1,50 @@
+@let a = account();
+<section class="metrics-block" aria-labelledby="metrics-title">
+  <h2 id="metrics-title">Performance Metrics</h2>
+  <div class="metrics-grid">
+    <article class="surface metric">
+      <h3>Winnability <span class="blue-dots" aria-hidden="true">●●●●</span></h3>
+      <div class="stat">{{ strength(a.winnability.score) }}</div>
+      <a
+        class="acc-link"
+        href="#winnability-title"
+        (click)="$event.preventDefault(); factors.emit()"
+        >See all factors →</a
+      >
+    </article>
+    <article class="surface metric">
+      <h3>Loss Ratio</h3>
+      <div>
+        <span class="stat">{{ a.metrics.lossRatio }}%</span>
+        <span class="stat-note">vs {{ a.metrics.lossRatioTarget }}% target</span>
+      </div>
+      <button class="acc-link" type="button" (click)="showLoss()">View history →</button>
+    </article>
+    <article class="surface metric">
+      <h3>Premium Growth</h3>
+      <div>
+        <span class="stat">{{ a.metrics.premiumGrowth }}%</span>
+        <span class="stat-note">YoY increase</span>
+      </div>
+      <div class="stat-note">
+        ${{ a.metrics.annualPremium / 1000000 | number: '1.0-1' }}M vs ${{
+          a.metrics.annualPremiumTarget / 1000000 | number: '1.0-1'
+        }}M Target
+      </div>
+      <button class="acc-link" type="button" (click)="showPremium()">View trend →</button>
+    </article>
+    <article class="surface metric exposure">
+      <h3>Exposure Distribution</h3>
+      @for (e of a.metrics.exposure; track e.label) {
+        <div class="exposure-item">
+          <div><i [style.width.%]="e.value"></i></div>
+          <span
+            >{{ e.label }}: <strong>{{ e.value }}%</strong></span
+          >
+        </div>
+      } @empty {
+        <p class="muted">No exposure data yet.</p>
+      }
+    </article>
+  </div>
+</section>

@@ -1,0 +1,132 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.messages {
+  padding: clamp(16px, 1.15vw, 22px) clamp(16px, 1.15vw, 22px) clamp(22px, 3vw, 58px);
+}
+.message-columns {
+  display: grid;
+  gap: 14px;
+  padding: clamp(2px, 1vw, 18px) clamp(0px, 0.6vw, 12px) 0;
+}
+.message-column {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+article {
+  background: var(--acc-raised);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: clamp(16px, 1.2vw, 24px);
+  min-width: 0;
+}
+article.new-message {
+  border-color: #4769a8;
+}
+h4 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+  margin: 0;
+  font-size: clamp(16px, 1.22vw, 23px);
+  line-height: 1.35;
+  font-weight: 500;
+}
+.status {
+  color: #f0f3ff;
+  font-size: clamp(12px, 0.83vw, 16px);
+  padding: 3px 12px;
+  border-radius: 99px;
+  background: #203c88;
+}
+.message-title {
+  border: 0;
+  padding: 0;
+  color: inherit;
+  background: none;
+  text-align: left;
+  font: inherit;
+}
+.message-title:hover {
+  text-decoration: underline;
+}
+.byline {
+  color: var(--acc-muted);
+  font-size: clamp(12px, 0.86vw, 16px);
+  margin-block: 8px;
+}
+.preview {
+  color: #cfd4e0;
+  font-size: clamp(14px, 0.95vw, 18px);
+  line-height: 1.43;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.preview.compact {
+  -webkit-line-clamp: 1;
+}
+.attachments,
+.reply {
+  display: flex;
+  width: fit-content;
+  margin-top: 8px;
+}
+.attachments {
+  color: #d5eee3;
+  font-size: 14px;
+  gap: 5px;
+  align-items: center;
+  background: #295343;
+  padding: 4px 15px;
+  border: 0;
+  border-radius: 99px;
+}
+.reply {
+  padding: 8px 32px;
+}
+.thread-title {
+  margin-top: 14px;
+}
+.files {
+  list-style: none;
+  padding: 0;
+}
+.files li,
+.thread-reply,
+form {
+  margin-top: 12px;
+}
+.thread-reply {
+  background: var(--acc-raised);
+  border-radius: 12px;
+  padding: 12px;
+}
+.thread-reply p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+textarea {
+  display: block;
+  margin: 5px 0 12px;
+  width: 100%;
+  resize: vertical;
+  background: var(--acc-raised);
+  color: var(--text);
+  border: 1px solid var(--acc-border);
+  border-radius: 8px;
+  padding: 12px;
+}
+[aria-pressed='true'] {
+  background: #253e66;
+}
+@media (min-width: 800px) {
+  .message-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,49 @@
+@let a = account();
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a routerLink="/dashboard">Dashboard</a><span>//</span
+  ><a routerLink="/dashboard" fragment="my-accounts">Accounts</a><span>//</span
+  ><span aria-current="page">{{ a.name }}</span>
+</nav>
+<header class="account-intro">
+  <div class="identity">
+    @if (a.name.startsWith('Maritime')) {
+      <img src="/assets/maritime-logo.png" alt="" width="100" height="100" />
+    } @else {
+      <span class="account-monogram" aria-hidden="true">{{ a.name.slice(0, 1) }}</span>
+    }
+    <div>
+      <h1>{{ a.name }}</h1>
+      <div class="metadata">
+        <span class="address">{{ a.address }}</span>
+        <span><small>Existing account</small>{{ a.accountNumber }}</span>
+        <span><small>Broker</small>{{ a.broker }}</span>
+        <span><small>Underwriter</small>{{ a.underwriter }}</span>
+      </div>
+    </div>
+  </div>
+  @if (a.attention.length) {
+    <aside class="attention surface">
+      <h2><span aria-hidden="true">ⓘ</span> Needs Attention</h2>
+      <div class="attention-list">
+        @for (item of a.attention; track item.title) {
+          <div>
+            <strong>{{ item.title }}</strong
+            ><small>{{ item.description }}</small
+            ><button
+              type="button"
+              class="acc-link"
+              (click)="
+                details.emit({
+                  title: item.title,
+                  lines: [item.description, a.name, a.underwriter],
+                })
+              "
+            >
+              {{ item.action }} →
+            </button>
+          </div>
+        }
+      </div>
+    </aside>
+  }
+</header>

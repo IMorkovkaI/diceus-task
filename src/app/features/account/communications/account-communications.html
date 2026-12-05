@@ -1,0 +1,167 @@
+<div class="surface messages">
+  <div class="acc-toolbar">
+    <input
+      #search
+      type="search"
+      class="acc-search"
+      placeholder="Search"
+      aria-label="Search messages"
+      (input)="query.set(search.value)"
+    />
+    <button
+      class="acc-pill"
+      type="button"
+      [attr.aria-expanded]="filterOpen()"
+      (click)="filterOpen.set(!filterOpen())"
+    >
+      Filter
+    </button>
+    <button
+      class="acc-pill"
+      type="button"
+      [attr.aria-pressed]="grouped()"
+      (click)="grouped.set(!grouped())"
+    >
+      Group
+    </button>
+    @if (filterOpen()) {
+      <label
+        >Status
+        <select class="acc-select" #s [value]="status()" (change)="status.set(s.value)">
+          <option value="">All messages</option>
+          <option value="NEW">New</option>
+          <option>Responded</option>
+        </select></label
+      >
+    }
+  </div>
+  <div class="message-columns">
+    @for (column of groups(); track $index) {
+      <div class="message-column">
+        @if (column.label) {
+          <h3>{{ column.label }}</h3>
+        }
+        @for (m of column.messages; track m.id) {
+          <article [class.new-message]="m.badge === 'NEW'">
+            <h4>
+              @if (m.badge) {
+                <span class="status">{{ m.badge }}</span>
+              }
+              <button class="message-title" type="button" (click)="open(m.id, 'thread')">
+                {{ m.title }}
+              </button>
+            </h4>
+            <div class="byline">{{ m.author }} // {{ m.date | date: 'MMM d' }}</div>
+            <p class="preview" [class.compact]="m.badge !== 'NEW'">{{ m.body }}</p>
+            @if (m.attachments.length) {
+              <button
+                class="attachments"
+                type="button"
+                [attr.aria-label]="'View ' + m.attachments.length + ' attachments for ' + m.title"
+                (click)="open(m.id, 'files')"
+              >
+                <app-icon name="paperclip" [size]="14" /> {{ m.attachments.length }} attachments
+              </button>
+            }
+            @if (m.badge !== 'Responded' && session.canEdit()) {
+              <button
+                class="acc-button reply"
+                type="button"
+                [attr.aria-label]="'Reply to ' + m.title"
+                (click)="open(m.id, 'reply')"
+              >
+                Reply
+              </button>
+            }
+            @if (m.replies?.length) {
+              <button type="button" class="acc-link" (click)="open(m.id, 'thread')">
+                {{ m.replies?.length }} {{ m.replies?.length === 1 ? 'reply' : 'replies' }}
+              </button>
+            }
+          </article>
+        }
+      </div>
+    } @empty {
+      <p class="muted">No messages match this view.</p>
+    }
+  </div>
+  <dialog
+    #dialog
+    class="acc-dialog"
+    aria-labelledby="message-title"
+    (cancel)="posting() && $event.preventDefault()"
+  >
+    @if (current(); as m) {
+      <div class="dialog-heading">
+        <h2 id="message-title">
+          {{
+            active()?.mode === 'files'
+              ? 'Attachments'
+              : active()?.mode === 'reply'
+                ? 'Reply to message'
+                : 'Message thread'
+          }}
+        </h2>
+        <button
+          class="dialog-close"
+          aria-label="Close message"
+          (click)="dialog.close()"
+          [disabled]="posting()"
+        >
+          ×
+        </button>
+      </div>
+      <h3 class="thread-title">{{ m.title }}</h3>
+      @if (active()?.mode === 'files') {
+        <ul class="files">
+          @for (file of m.attachments; track file.name) {
+            <li>
+              <button type="button" class="acc-link" (click)="download(file)">
+                <app-icon name="download" [size]="16" /> {{ file.name }}
+              </button>
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="byline">{{ m.author }} // {{ m.date | date: 'MMM d, yyyy' }}</div>
+        <p>{{ m.body }}</p>
+        @for (r of m.replies; track $index) {
+          <div class="thread-reply">
+            <strong>{{ r.author }}</strong> · {{ r.date | date: 'MMM d, yyyy' }}
+            <p>{{ r.body }}</p>
+          </div>
+        }
+        @if (active()?.mode === 'reply') {
+          <form (submit)="$event.preventDefault(); post()">
+            <label
+              >Your reply<textarea
+                rows="4"
+                [formControl]="reply"
+                maxlength="5000"
+                required
+              ></textarea>
+            </label>
+            @if (error()) {
+              <p role="alert">{{ error() }}</p>
+            }
+            <button
+              type="submit"
+              class="acc-button"
+              [disabled]="reply.invalid || posting() || !session.canEdit()"
+            >
+              {{ posting() ? 'Sending…' : 'Send reply' }}
+            </button>
+          </form>
+        } @else if (session.canEdit()) {
+          <button
+            class="acc-button reply"
+            type="button"
+            (click)="active.set({ id: m.id, mode: 'reply' })"
+          >
+            Reply
+          </button>
+        }
+      }
+    }
+  </dialog>
+</div>

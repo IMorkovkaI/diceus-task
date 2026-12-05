@@ -1,0 +1,63 @@
+@let a = account();
+<section class="summary-block" aria-labelledby="policy-summary-title">
+  <h2 id="policy-summary-title">Policies</h2>
+  <div
+    class="surface policy-strip"
+    tabindex="0"
+    role="region"
+    aria-label="Policy summaries, scroll for more"
+  >
+    @for (p of summaries(); track $index) {
+      <div class="policy-tile">
+        <h3>
+          <app-icon [name]="policyIcon(p.lob)" [attr.data-tone]="policyIcon(p.lob)" [size]="29" />{{
+            p.lob
+          }}
+        </h3>
+        <span
+          >Premium:
+          {{ p.premium | currency: 'USD' : 'symbol' : (p.premium % 1 ? '1.2-2' : '1.0-0') }}</span
+        ><span>Eff. Date: {{ p.effective ? (p.effective | date: 'M/d/yyyy') : '—' }}</span>
+      </div>
+    } @empty {
+      <p class="muted">No policies yet.</p>
+    }
+  </div>
+</section>
+<div class="status-columns">
+  <section aria-labelledby="status-title">
+    <h2 id="status-title">Account Status</h2>
+    <ol class="surface status-track">
+      @for (stage of stages; track stage; let i = $index) {
+        <li
+          [class.done]="i <= stages.indexOf(a.status)"
+          [attr.aria-current]="stage === a.status ? 'step' : null"
+        >
+          <span class="step-icon"><app-icon name="check" [size]="17" /></span
+          ><span>{{ stage }}</span>
+        </li>
+      }
+    </ol>
+  </section>
+  <section aria-labelledby="compliance-title">
+    <div class="title-row">
+      <h2 id="compliance-title">Compliance &amp; Documentation</h2>
+      <button
+        class="acc-link"
+        type="button"
+        (click)="details.emit({ title: 'Compliance history', lines: a.compliance })"
+      >
+        See history →
+      </button>
+    </div>
+    <ul class="surface compliance">
+      @for (item of a.compliance; track item) {
+        <li>
+          <span class="small-check"><app-icon name="check" [size]="13" /></span>{{ item }}
+        </li>
+      } @empty {
+        <li class="muted">No documents recorded.</li>
+      }
+    </ul>
+  </section>
+</div>

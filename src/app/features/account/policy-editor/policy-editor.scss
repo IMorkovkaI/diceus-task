@@ -1,0 +1,45 @@
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 20px 0;
+  display: grid;
+  gap: 12px;
+}
+label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  color: var(--text);
+}
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  background: var(--acc-raised);
+  color: var(--text);
+  border: 1px solid var(--acc-border);
+  border-radius: 8px;
+}
+.dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+#policy-number-help:not(:empty),
+small,
+[role='alert'] {
+  color: var(--acc-gold);
+  font-size: 13px;
+}
+#policy-number-help:empty {
+  display: none;
+}
+.editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.editor-actions button {
+  min-height: 36px;
+}

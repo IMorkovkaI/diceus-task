@@ -1,0 +1,34 @@
+<div class="factor-grid">
+  @for (positive of [true, false]; track positive) {
+    <section class="win-card factor" [class.negative]="!positive">
+      <h4>
+        <span class="direction"
+          ><app-icon [name]="positive ? 'arrow-up' : 'arrow-down'" [size]="17" /></span
+        >{{ positive ? 'Increasing' : 'Decreasing' }} Winnability
+      </h4>
+      <ol>
+        @for (
+          factor of positive ? increasing() : decreasing();
+          track factor.label;
+          let i = $index
+        ) {
+          <li>
+            <span class="rank">{{ i + 1 }}</span>
+            <div class="factor-data">
+              <span>{{ factor.label }}</span>
+              <div class="factor-line">
+                <i
+                  class="win-bar"
+                  [style.width.%]="Math.min(83, Math.abs(factor.value) * 2.45 + 13)"
+                ></i
+                ><span>{{ positive ? '+' : '−' }}{{ Math.abs(factor.value) }}%</span>
+              </div>
+            </div>
+          </li>
+        } @empty {
+          <li class="muted">No factors listed.</li>
+        }
+      </ol>
+    </section>
+  }
+</div>
