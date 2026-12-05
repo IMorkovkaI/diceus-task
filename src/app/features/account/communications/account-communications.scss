@@ -71,6 +71,9 @@ h4 {
 .preview.compact {
   -webkit-line-clamp: 1;
 }
+.message-column article:not(:first-of-type) .preview:not(.compact) {
+  -webkit-line-clamp: 2;
+}
 .attachments,
 .reply {
   display: flex;

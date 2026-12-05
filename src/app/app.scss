@@ -4,7 +4,7 @@
 .top-bar { border-bottom: 1px solid var(--border); }
 .top-inner, .profile-tools, .workspace-nav, .nav-strip, .nav-item, .nav-arrows, .nav-arrows button { display: flex; align-items: center; }
 .top-inner { gap: 12px; padding-block: 18px; justify-content: space-between; flex-wrap: wrap; }
-.greeting { margin: 0; font-size: clamp(20px, 1.8vw, 34px); letter-spacing: -.035em; font-weight: 500; line-height: 1.23; }
+.greeting { margin: 0; font-size: clamp(20px, 1.8vw, 34px); letter-spacing: 0; font-weight: 500; line-height: 1.23; }
 .profile-tools { flex: 1 1 100%; gap: 12px; justify-content: flex-end; }
 .global-search { flex: 1; }
 .global-search input { background: var(--panel); border: 1px solid transparent; border-radius: 100px; height: 40px; padding: 0 16px; width: 100%; font-size: 15px; color: var(--text); }

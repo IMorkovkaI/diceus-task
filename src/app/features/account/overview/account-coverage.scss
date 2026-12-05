@@ -68,10 +68,11 @@
   left: calc(50% + 15px);
   width: calc(100% - 30px);
   height: 1px;
-  background: var(--acc-border);
+  color: var(--acc-muted);
+  background: repeating-linear-gradient(to right, currentColor 0 4px, transparent 4px 8px);
 }
 .status-track li.done:has(+ .done)::after {
-  background: var(--acc-green);
+  color: var(--acc-green);
 }
 .step-icon,
 .small-check {
@@ -88,6 +89,9 @@
 .done .step-icon,
 .small-check {
   color: var(--acc-green);
+}
+.status-track li:not(.done) .step-icon {
+  border-style: dashed;
 }
 .small-check {
   width: 20px;
@@ -107,6 +111,12 @@
   font-size: clamp(12px, 0.95vw, 18px);
 }
 @media (min-width: 1000px) {
+  .summary-block {
+    margin-top: clamp(35px, 3.4vw, 66px);
+  }
+  .policy-tile {
+    padding-block: clamp(14px, 1.15vw, 22px);
+  }
   .status-columns {
     grid-template-columns: 1.43fr 1fr;
   }

@@ -65,7 +65,7 @@
               <td><span class="status"><i [attr.data-color]="account.status.toLowerCase() === 'active' ? 'green' : 'blue'"></i>{{account.status}}</span></td>
               <td><span class="triage">{{account.triage}}</span></td>
               <td><span class="winnability"><i aria-hidden="true">●●●●</i>{{scoreLabel(account.winnability)}}</span></td>
-              <td><a class="more" [routerLink]="['/accounts', account.id]" [attr.aria-label]="'Open ' + account.name">⋮</a></td>
+              <td><button class="more" type="button" aria-haspopup="dialog" [attr.aria-label]="'Actions for ' + account.name" (click)="openMenu(account)">⋮</button></td>
             </tr>
           }
         }
@@ -80,3 +80,13 @@
     <button type="button" [disabled]="query().page >= totalPages()" aria-label="Next accounts page" (click)="changeQuery.emit({page: query().page + 1})">›</button>
   </nav>
 }
+<dialog #accountMenu aria-labelledby="account-menu-title" (close)="selectedAccount.set(null)">
+  @if (selectedAccount(); as account) {
+    <header><h2 id="account-menu-title">{{account.name}}</h2><button class="dismiss" type="button" aria-label="Close account actions" (click)="accountMenu.close()">×</button></header>
+    <nav class="account-links" aria-label="Account actions">
+      <a [routerLink]="['/accounts',account.id]">Open account</a>
+      <a [routerLink]="['/accounts',account.id]" fragment="policies-title">View policies</a>
+      <a [routerLink]="['/accounts',account.id]" fragment="communication-title">View communication</a>
+    </nav>
+  }
+</dialog>

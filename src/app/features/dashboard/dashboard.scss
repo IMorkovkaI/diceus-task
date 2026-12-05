@@ -27,7 +27,12 @@ dt {color:var(--muted)} dd {margin:0} dd a {color:var(--blue)}
   .goals-card {grid-column:2;grid-row:1/3}
   .quick-card,.news-card {grid-column:3}
   .quick-card {padding-bottom:16px}
-  .accounts-card {padding-top:14px}
+  .news-card {padding-bottom:16px}
+  .accounts-card {padding-top:14px;padding-bottom:16px}
   .queue-card,.goals-card {min-height:clamp(465px,28.7vw,552px)}
   .accounts-card {min-height:clamp(330px,20.55vw,395px)}
+}
+@media(min-width:1800px) {
+  .dashboard {position:relative;left:5px}
+  .dashboard-grid {width:calc(100% - 16px);grid-template-columns:minmax(0,3.62fr) repeat(2,minmax(0,1fr))}
 }

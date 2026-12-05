@@ -19,7 +19,7 @@
               <div class="factor-line">
                 <i
                   class="win-bar"
-                  [style.width.%]="Math.min(83, Math.abs(factor.value) * 2.45 + 13)"
+                  [style.width.%]="Math.min(100, Math.abs(factor.value) * 2)"
                 ></i
                 ><span>{{ positive ? '+' : '−' }}{{ Math.abs(factor.value) }}%</span>
               </div>

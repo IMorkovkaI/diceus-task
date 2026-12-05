@@ -116,6 +116,8 @@ svg {
 }
 .position > div {
   flex: 1;
+  border-radius: 0 999px 999px 0;
+  background: #313853;
 }
 .position span {
   width: 45%;

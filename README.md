@@ -2,7 +2,7 @@
 
 Arthur starts the day with 12 assigned tasks. The Dashboard shows his work queue, portfolio targets, market news, and accounts. Open **Maritime Logistics Corp** to follow a renewal from the account summary down to its policies and broker correspondence.
 
-[GitHub repository](https://github.com/IMorkovkaI/diceus-task)
+[Live Dashboard](https://diceus-task.vercel.app/dashboard) · [Maritime Logistics account](https://diceus-task.vercel.app/accounts/maritime) · [GitHub repository](https://github.com/IMorkovkaI/diceus-task)
 
 ## Run it locally
 
@@ -50,7 +50,7 @@ npm run e2e
 
 ## Design choices and remaining work
 
-The two reference SVGs determine the desktop layout. Manrope supplies the typeface because the references contain outlined lettering. The small-screen layout stacks panels and gives wide tables their own scroll region. Account totals are calculated from the records, so editing a policy changes the displayed figures. [Design notes](docs/design.md)
+The two reference SVGs determine the desktop layout. Manrope supplies the typeface because the references contain outlined lettering. The small-screen layout stacks panels and gives wide tables their own scroll region. Account totals are calculated from the records, so editing a policy changes the displayed figures. [Design notes](docs/design.md) · [Rubric and screenshots](evals/assessment.md)
 
 Quick actions create work items or attach a document for review. The Broker, Organization, and Admin destinations are disabled because their screens fall outside the assignment. A production rollout would need authenticated users and a real policy system in place of the demo role and seeded API.
 

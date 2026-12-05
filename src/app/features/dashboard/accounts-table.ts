@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, DestroyRef, effect, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, effect, ElementRef, inject, input, output, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -15,7 +15,7 @@ export type QueryChange = Record<string, string | number | null>;
   selector: 'app-accounts-table',
   imports: [CompactUsdPipe, DatePipe, ReactiveFormsModule, RouterLink],
   templateUrl: './accounts-table.html',
-  styleUrl: './accounts-table.scss',
+  styleUrls: ['./accounts-table.scss', './dialog.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountsTable {
@@ -29,6 +29,8 @@ export class AccountsTable {
   readonly retry = output<void>();
   readonly add = output<void>();
   readonly expanded = signal<Panel | null>(null);
+  readonly selectedAccount = signal<AccountRow | null>(null);
+  private readonly accountMenu = viewChild.required<ElementRef<HTMLDialogElement>>('accountMenu');
   readonly search = new FormControl('', { nonNullable: true });
   readonly sorts = ACCOUNT_SORTS;
   readonly scoreLabel = winnabilityLabel;
@@ -71,4 +73,8 @@ export class AccountsTable {
     this.changeQuery.emit({ q: null, status: null, line: null, appetite: null, page: null });
   }
 
+  openMenu(account: AccountRow): void {
+    this.selectedAccount.set(account);
+    this.accountMenu().nativeElement.showModal();
+  }
 }

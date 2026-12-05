@@ -54,6 +54,10 @@
   width: 100%;
   font-size: clamp(12px, 0.9vw, 17px);
 }
+.exposure-item > div {
+  border-radius: 0 999px 999px 0;
+  background: #313853;
+}
 .exposure-item i {
   display: block;
   min-height: clamp(12px, 1.05vw, 20px);
@@ -71,5 +75,11 @@
   }
   .metric:not(.exposure) {
     min-height: clamp(180px, 12.5vw, 240px);
+  }
+  .metrics-block {
+    margin-top: 32px;
+  }
+  .exposure-item {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   }
 }

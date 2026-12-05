@@ -27,6 +27,8 @@
 .winnability i { letter-spacing: .03em; color: var(--blue); font-size: .78rem; font-style: normal; }
 .group-title { background: var(--panel-raised); color: var(--text); font-size: .8rem; }
 .accounts-pager { margin-top: 9px; }
+.account-links { display: grid; gap: .75rem; }
+.account-links a { color: #84b5ff; }
 @media (max-width: 580px) {
   .accounts-heading { align-items: stretch; }
   .accounts-heading h2, .search { flex-basis: 100%; }

@@ -48,7 +48,12 @@ import { PortfolioGoal } from './data-access/dashboard.models';
     .amount-track {flex:1;background:#323b54}
     .amount-track b {display:block;border-radius:0 18px 18px 0;height:100%;text-align:right;padding-right:6px;line-height:1.55rem;background:linear-gradient(90deg,#203052,#3778e3);color:white;font-size:.75rem}
     .goal-percent {display:block;text-align:center;padding-right:18%;font-size:.63rem;margin-top:.2rem;color:var(--muted)}
-    @media(min-width:1200px) {.goals {grid-template-columns:1fr;gap:clamp(15px,1.65vw,32px)}}
+    @media(min-width:1200px) {
+      h2 {margin-bottom:1.1rem}
+      h3 {margin-bottom:.2rem}
+      .goals {grid-template-columns:1fr;gap:clamp(15px,1.35vw,26px)}
+      .goal:has(.amount-meter) h3 {line-height:1.28;margin-bottom:0}
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
