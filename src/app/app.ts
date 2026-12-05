@@ -55,7 +55,6 @@ export class App {
 
   protected setRole(role: Role): void {
     this.session.setRole(role);
-    this.closeRoles(true);
     const editor = this.router.url.match(/^\/accounts\/([^/?#]+)\/policies\//);
     if (role === 'viewer' && editor) void this.router.navigate(['/accounts', editor[1]]);
   }

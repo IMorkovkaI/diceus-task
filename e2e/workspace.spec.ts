@@ -17,8 +17,13 @@ test('a filtered account view survives reload and browser Back', async ({ page }
 
 test('viewer role guards a direct editor URL', async ({ page }) => {
   await page.goto('/dashboard');
-  await page.getByRole('button', { name: /profile and demo role/i }).click();
-  await page.getByRole('radio', { name: 'Viewer' }).check();
+  const profile = page.getByRole('button', { name: /profile and demo role/i });
+  const viewer = page.getByRole('radio', { name: 'Viewer' });
+  await profile.click();
+  await viewer.check();
+  await expect(viewer).toBeChecked();
+  await viewer.press('Escape');
+  await expect(profile).toBeFocused();
   await page.goto('/accounts/maritime/policies/new');
   await expect(page).toHaveURL(/\/accounts\/maritime$/);
   await expect(page.getByRole('heading', { name: 'Maritime Logistics Corp' })).toBeVisible();

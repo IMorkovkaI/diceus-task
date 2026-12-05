@@ -29,6 +29,8 @@ describe('Workspace shell', () => {
     fireEvent.click(screen.getByRole('button', { name: /profile and demo role/i }));
     view.fixture.detectChanges();
     fireEvent.click(screen.getByRole('radio', { name: 'Viewer' }));
+    view.fixture.detectChanges();
+    expect(screen.getByRole<HTMLInputElement>('radio', { name: 'Viewer' }).checked).toBe(true);
     expect(TestBed.inject(SessionService).canEdit()).toBe(false);
     expect(localStorage.getItem('diceus-role')).toBe('viewer');
   });
