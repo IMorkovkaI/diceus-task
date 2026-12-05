@@ -1,28 +1,40 @@
 import { ApiError } from './api.mjs';
 import { initialDatabase } from './data.mjs';
 
-export function createBlobStore({ get, put, BlobPreconditionFailedError }) {
+export function createBlobStore({ get, head, put, BlobNotFoundError, BlobPreconditionFailedError }) {
   const pathname = (id) => 'diceus-demo/v1/sessions/' + id + '.json';
-  async function snapshot(id) {
-    const result = await get(pathname(id), { access: 'private', useCache: false });
-    if (!result) return { database: initialDatabase };
-    const database = await new Response(result.stream).json();
-    return { database, etag: result.blob.etag };
+  async function contents(path) {
+    const result = await get(path, { access: 'private', useCache: false });
+    return result ? new Response(result.stream).json() : null;
+  }
+  async function storageVersion(path) {
+    try {
+      const { etag } = await head(path);
+      if (!etag) throw new Error('Blob storage returned an empty version.');
+      return etag;
+    } catch (error) {
+      if (error instanceof BlobNotFoundError) return null;
+      throw error;
+    }
   }
 
   return {
     async read(id) {
-      const { database } = await snapshot(id);
-      return database;
+      return (await contents(pathname(id))) ?? initialDatabase;
     },
     async update(id, change) {
+      const path = pathname(id);
       for (let attempt = 0; attempt < 5; attempt++) {
-        const { database, etag } = await snapshot(id);
+        // Read storage metadata before the body. A concurrent change will fail the
+        // conditional write, even if the body read already sees the new version.
+        const etag = await storageVersion(path);
+        const database = etag === null ? initialDatabase : await contents(path);
+        if (database === null) continue;
         const next = structuredClone(database);
         const result = change(next);
         try {
           // A first write may only create. Every subsequent write requires the version we just read.
-          await put(pathname(id), JSON.stringify(next), {
+          await put(path, JSON.stringify(next), {
             access: 'private',
             contentType: 'application/json',
             addRandomSuffix: false,

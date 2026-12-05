@@ -201,15 +201,22 @@ test('HTTP sessions isolate edits, enforce roles, return JSON errors, and surviv
 
 test('private Blob sessions replay conflicting changes against the latest committed version', async () => {
   class PreconditionError extends Error {}
+  class NotFoundError extends Error {}
   const records = new Map();
   let conflicts = 0;
   const store = createBlobStore({
+    BlobNotFoundError: NotFoundError,
     BlobPreconditionFailedError: PreconditionError,
+    async head(path) {
+      const current = records.get(path);
+      if (!current) throw new NotFoundError();
+      return { etag: current.etag };
+    },
     async get(path, options) {
       assert.deepEqual(options, { access: 'private', useCache: false });
       const current = records.get(path);
       return current
-        ? { stream: new Response(current.json).body, blob: { etag: current.etag } }
+        ? { stream: new Response(current.json).body, blob: { etag: 'W/"delivery-version"' } }
         : null;
     },
     async put(path, json, options) {
