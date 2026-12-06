@@ -1,10 +1,11 @@
-import { existsSync } from 'node:fs';
-import { chromium, defineConfig } from '@playwright/test';
+import { defineConfig } from '@playwright/test';
 
 const externalUrl = process.env['BASE_URL'];
-const systemChrome = process.platform === 'win32' && !existsSync(chromium.executablePath());
+const screenshots = process.platform === 'win32' ? 'screenshots' : 'screenshots/{platform}';
 export default defineConfig({
   testDir: './e2e',
+  snapshotPathTemplate: `{testDir}/../evals/${screenshots}/{arg}{ext}`,
+  updateSnapshots: 'none',
   fullyParallel: true,
   workers: 3,
   timeout: 45_000,
@@ -12,7 +13,9 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL: externalUrl ?? 'http://127.0.0.1:4200',
-    channel: process.env['PLAYWRIGHT_CHANNEL'] ?? (systemChrome ? 'chrome' : undefined),
+    channel: process.env['PLAYWRIGHT_CHANNEL'],
+    locale: 'en-US',
+    timezoneId: 'UTC',
     viewport: { width: 1440, height: 1000 },
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',

@@ -33,6 +33,10 @@ test('viewer role guards a direct editor URL', async ({ page }) => {
 for (const viewport of [{ name: 'desktop', width: 1920, height: 1384 }, { name: 'tablet', width: 820, height: 1180 }, { name: 'phone', width: 390, height: 844 }]) {
   test('reference captures on ' + viewport.name, async ({ page }, testInfo) => {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    const hasPlatformBaseline = process.platform === 'win32' || process.platform === 'linux';
+    if (!hasPlatformBaseline) {
+      testInfo.annotations.push({ type: 'visual review', description: 'Full-page baselines are available for Windows and Linux.' });
+    }
     for (const [screen, path] of [['dashboard', '/dashboard'], ['account', '/accounts/maritime']]) {
       await page.goto(path);
       await expect(page.getByRole('heading', { name: screen === 'dashboard' ? 'My accounts' : 'Communication', exact: true })).toBeAttached();
@@ -45,7 +49,11 @@ for (const viewport of [{ name: 'desktop', width: 1920, height: 1384 }, { name: 
       }
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
-      await page.screenshot({ path: testInfo.outputPath(screen + '-' + viewport.name + '.png'), fullPage: true, animations: 'disabled' });
+      const filename = screen + '-' + viewport.name + '.png';
+      await page.screenshot({ path: testInfo.outputPath(filename), fullPage: true, animations: 'disabled' });
+      if (hasPlatformBaseline) {
+        await expect(page).toHaveScreenshot(filename, { fullPage: true, animations: 'disabled' });
+      }
     }
   });
 }

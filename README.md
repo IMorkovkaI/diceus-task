@@ -58,6 +58,8 @@ npm run e2e
 
 The browser suite saves full-page captures of both screens at 1920, 820 and 390 px in `test-results/`. A failed browser test leaves a trace there. Open it with `npx playwright show-trace <path-to-trace.zip>`.
 
+On Windows and on the Ubuntu CI runner, Playwright compares all six captures with the reviewed images in `evals/screenshots/`. A mismatch leaves an expected image, an actual image and a diff in the test output. On macOS, the suite captures the same pages and checks the desktop table positions against the original SVGs. [Visual assessment](evals/assessment.md)
+
 ## Design choices and remaining work
 
 The two reference SVGs determine the desktop layout. Manrope supplies the typeface because the references contain outlined lettering. The small-screen layout stacks panels and gives wide tables their own scroll region. Account totals are calculated from the records, so editing a policy changes the displayed figures. [Design notes](docs/design.md) · [Rubric and screenshots](evals/assessment.md)
