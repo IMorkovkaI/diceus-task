@@ -7,7 +7,7 @@
         <input type="search" placeholder="Search" aria-label="Search all accounts" [formControl]="search" />
       </form>
       <div class="role-control" #roleRoot>
-        <button #roleButton class="avatar" aria-label="Arthur's profile and demo role" aria-controls="role-picker" [attr.aria-expanded]="roleOpen()" (click)="roleOpen.set(!roleOpen())">AR</button>
+        <button #roleButton class="avatar" aria-label="AR, Arthur's profile and demo role" aria-controls="role-picker" [attr.aria-expanded]="roleOpen()" (click)="roleOpen.set(!roleOpen())">AR</button>
         @if (roleOpen()) {
           <section class="role-picker" id="role-picker" aria-label="Demo role">
             <strong>Arthur Roberts</strong>

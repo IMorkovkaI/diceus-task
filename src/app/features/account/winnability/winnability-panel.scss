@@ -46,7 +46,7 @@
   font-size: clamp(13px, 0.92vw, 18px);
 }
 .subnav [aria-current] {
-  color: var(--acc-blue);
+  color: var(--link);
 }
 .detail-body {
   min-width: 0;
@@ -85,7 +85,7 @@ h4 {
 }
 .score-badge {
   border: 1px solid var(--acc-blue);
-  color: var(--acc-blue);
+  color: var(--link);
   border-radius: 24px;
   padding: 6px 9px;
   font-size: clamp(11px, 0.8vw, 15px);

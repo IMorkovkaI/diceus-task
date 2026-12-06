@@ -48,7 +48,7 @@
     color: inherit;
   }
   a.acc-link {
-    color: var(--acc-blue);
+    color: var(--link);
   }
   button,
   input,
@@ -105,7 +105,7 @@
 .acc-link {
   background: none;
   border: 0;
-  color: var(--acc-blue);
+  color: var(--link);
   padding: 0;
   text-align: left;
   text-decoration: none;
@@ -126,16 +126,18 @@
   font-size: 14px;
 }
 .acc-button {
-  background: var(--acc-blue);
+  background: var(--action-blue);
   color: white;
   border: 1px solid transparent;
 }
 .acc-pill {
   background: transparent;
-  color: var(--acc-blue);
+  color: var(--link);
   border: 1px solid var(--acc-blue);
 }
-.acc-button:hover,
+.acc-button:hover:enabled {
+  background: var(--action-blue-hover);
+}
 .acc-pill:hover {
   filter: brightness(1.13);
 }

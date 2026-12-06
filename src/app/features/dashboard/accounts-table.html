@@ -45,6 +45,9 @@
 <div class="table-scroll" tabindex="0" role="region" aria-label="My accounts table" [attr.aria-busy]="loading()">
   <table class="accounts-table">
     <caption class="sr-only">My accounts</caption>
+    <colgroup class="reference-columns">
+      @for (width of desktopColumnWidths; track $index) { <col [style.--column-width]="width + '%'" /> }
+    </colgroup>
     <thead><tr>
       <th>Account name/type</th><th>Line</th><th>Broker</th><th>Renewal date</th><th>Premium</th><th>Rated premium</th><th>Loss ratio</th><th>Appetite</th><th>Status</th><th>Triage</th><th>Winnability</th><th><span class="sr-only">Open account</span></th>
     </tr></thead>

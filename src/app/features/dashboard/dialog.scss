@@ -12,7 +12,7 @@ label {font-size:.875rem;color:var(--text)}
 input,select,textarea {background:var(--canvas);border:1px solid var(--border);border-radius:.5rem;padding:.65rem .8rem;color:var(--text);width:100%;font:inherit}
 textarea {resize:vertical}
 button {border:1px solid var(--border);color:var(--text);background:var(--panel-raised);border-radius:2rem;padding:.4rem .8rem;cursor:pointer;font:inherit}
-.primary {background:var(--blue);color:white;border-color:transparent}
+.primary {background:var(--action-blue);color:white;border-color:transparent}
 button:disabled {opacity:.55;cursor:default}
 .dismiss {padding:0;width:30px;height:30px;font-size:1.25rem}
 .hint,small {color:var(--muted);margin:0;font-size:.875rem}

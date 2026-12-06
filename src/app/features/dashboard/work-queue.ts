@@ -28,6 +28,9 @@ import { WorkItem, QueueTab } from './data-access/dashboard.models';
     <div id="queue-panel" class="table-scroll" role="tabpanel" [attr.aria-labelledby]="'queue-' + tab()" tabindex="0">
       <table class="queue-table">
         <caption class="sr-only">Work items in the selected queue</caption>
+        <colgroup class="reference-columns">
+          @for (width of desktopColumnWidths; track $index) { <col [style.--column-width]="width + '%'" /> }
+        </colgroup>
         <thead><tr><th>Originator</th><th>Client/line</th><th>Type</th><th>Status</th><th>Created</th><th><span class="sr-only">Details</span></th></tr></thead>
         <tbody>
           @for (work of visible(); track work.id) {
@@ -48,6 +51,7 @@ import { WorkItem, QueueTab } from './data-access/dashboard.models';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WorkQueue {
+  protected readonly desktopColumnWidths = [22.1, 25, 22.2, 13.8, 11.4, 5.5];
   readonly items = input.required<WorkItem[]>();
   readonly tab = input.required<QueueTab>();
   readonly tabChange = output<QueueTab>();

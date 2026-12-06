@@ -38,15 +38,25 @@ The local API uses `json-server`. The Vercel function uses the same seed and req
 
 ## Run the checks
 
+From the repository root, install the locked dependencies and the Chromium version Playwright uses.
+
+```sh
+npm ci
+npx playwright install chromium
+```
+
+Run these in one terminal. Playwright starts Angular on port 4200 and the API on port 3001, or reuses them if you already have the app open.
+
 ```sh
 npm run lint
 npm test
 npm run build
-npx playwright install chromium
 npm run e2e
 ```
 
-`npm test` runs Angular Testing Library/Vitest and the Node API tests. Playwright starts the app and mock server when needed. It captures the Dashboard and Account at 1920, 820, and 390 px and keeps traces for failed tests. The pull-request workflow runs the same checks.
+`npm test` runs the Angular component, service and pipe tests, followed by the Node API tests. To watch a browser test step by step, run `npx playwright test --ui` and choose a test. To run just the accessibility checks on both pages and their editor dialogs, use `npx playwright test e2e/accessibility.spec.ts`.
+
+The browser suite saves full-page captures of both screens at 1920, 820 and 390 px in `test-results/`. A failed browser test leaves a trace there. Open it with `npx playwright show-trace <path-to-trace.zip>`.
 
 ## Design choices and remaining work
 

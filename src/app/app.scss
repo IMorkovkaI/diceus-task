@@ -1,5 +1,5 @@
 :host { display: block; min-height: 100dvh; }
-.skip-link { position: fixed; top: 8px; left: 8px; transform: translateY(-160%); z-index: 20; padding: 10px 18px; border-radius: 20px; background: var(--blue); color: white; }
+.skip-link { position: fixed; top: 8px; left: 8px; transform: translateY(-160%); z-index: 20; padding: 10px 18px; border-radius: 20px; background: var(--action-blue); color: white; }
 .skip-link:focus { transform: none; }
 .top-bar { border-bottom: 1px solid var(--border); }
 .top-inner, .profile-tools, .workspace-nav, .nav-strip, .nav-item, .nav-arrows, .nav-arrows button { display: flex; align-items: center; }
@@ -23,7 +23,7 @@
 .nav-item app-icon { color: var(--blue); }
 .nav-item:disabled, .nav-copy { color: #a4adbf; cursor: default; }
 .nav-item:disabled app-icon, .nav-copy app-icon { opacity: .7; }
-.nav-item.active { background: var(--blue); color: white; border-color: var(--blue); }
+.nav-item.active { background: var(--action-blue); color: white; border-color: var(--blue); }
 .nav-item.active app-icon { color: inherit; }
 .nav-item[href]:hover, .nav-arrows button:hover { border-color: var(--blue); }
 .nav-arrows { display: none; gap: 8px; }

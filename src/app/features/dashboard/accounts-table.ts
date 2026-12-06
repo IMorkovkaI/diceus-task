@@ -19,6 +19,7 @@ export type QueryChange = Record<string, string | number | null>;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountsTable {
+  protected readonly desktopColumnWidths = [18.5, 11.5, 11.5, 6.8, 4.7, 7.3, 5.8, 6.4, 8, 5.1, 10.6, 3.8];
   readonly query = input.required<AccountsQuery>();
   readonly result = input.required<Page<AccountRow> | null>();
   readonly loading = input(false);

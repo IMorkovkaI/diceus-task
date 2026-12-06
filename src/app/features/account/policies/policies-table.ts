@@ -36,6 +36,7 @@ export function policyTotals(rows: Policy[]) {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PoliciesTable {
+  protected readonly desktopColumnWidths = [13.9, 7.1, 7.8, 8.1, 8.4, 9.1, 9.5, 8.2, 9, 7.1, 8.4, 3.4];
   readonly policies = input.required<Policy[]>();
   readonly accountId = input.required<string>();
   protected readonly session = inject(SessionService);

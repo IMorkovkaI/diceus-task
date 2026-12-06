@@ -16,6 +16,9 @@ table {
   white-space: nowrap;
   font-size: clamp(12px, 0.86vw, 16px);
 }
+@media (min-width: 1800px) {
+  tr > :first-child { padding-left: 16px; }
+}
 th,
 td {
   padding: clamp(8px, 0.48vw, 10px) 9px;

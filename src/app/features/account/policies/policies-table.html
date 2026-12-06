@@ -46,6 +46,9 @@
       <caption class="sr-only">
         Account policies and renewal totals
       </caption>
+      <colgroup class="reference-columns">
+        @for (width of desktopColumnWidths; track $index) { <col [style.--column-width]="width + '%'" /> }
+      </colgroup>
       <thead>
         <tr>
           @for (head of headings; track head) {

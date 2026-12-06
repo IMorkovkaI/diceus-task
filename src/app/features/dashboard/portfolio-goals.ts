@@ -38,7 +38,7 @@ import { PortfolioGoal } from './data-access/dashboard.models';
     .gauge-track,.amount-track {height:1.55rem;border-radius:20px;position:relative;overflow:hidden}
     .gauge-track {background:linear-gradient(to right,#3bb979 0 38%,#fdd261 38% 62%,#ba363c 62% 100%)}
     .retention .gauge-track {background:linear-gradient(to right,#ba363c 0 18%,#fdd261 18% 52%,#3bb979 52% 65%,#fdd261 65% 100%)}
-    .gauge-track b {position:absolute;transform:translateX(-50%);line-height:1.55rem;color:white;font-size:.81rem}
+    .gauge-track b {position:absolute;transform:translateX(-50%);line-height:1.55rem;color:var(--canvas);font-size:.81rem}
     .target-marker,.actual-marker {position:absolute;transform:translateX(-50%);font-size:.61rem;white-space:nowrap;line-height:1;color:var(--muted)}
     .target-marker {top:0}.actual-marker {bottom:.75rem;color:#69d99e}
     .target-marker::after,.actual-marker::before {content:'';position:absolute;left:50%;transform:translateX(-50%);border-inline:8px solid transparent}
@@ -46,7 +46,7 @@ import { PortfolioGoal } from './data-access/dashboard.models';
     .actual-marker::before {bottom:.65rem;border-bottom:8px solid var(--green)}
     .amount-meter {display:flex;align-items:center;gap:.45rem;color:var(--text);font-size:.85rem}
     .amount-track {flex:1;background:#323b54}
-    .amount-track b {display:block;border-radius:0 18px 18px 0;height:100%;text-align:right;padding-right:6px;line-height:1.55rem;background:linear-gradient(90deg,#203052,#3778e3);color:white;font-size:.75rem}
+    .amount-track b {display:block;border-radius:0 18px 18px 0;height:100%;text-align:right;padding-right:6px;line-height:1.55rem;background:linear-gradient(90deg,#203052,var(--action-blue));color:white;font-size:.75rem}
     .goal-percent {display:block;text-align:center;padding-right:18%;font-size:.63rem;margin-top:.2rem;color:var(--muted)}
     @media(min-width:1200px) {
       h2 {margin-bottom:1.1rem}

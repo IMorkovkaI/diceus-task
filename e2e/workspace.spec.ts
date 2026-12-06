@@ -37,6 +37,12 @@ for (const viewport of [{ name: 'desktop', width: 1920, height: 1384 }, { name: 
       await page.goto(path);
       await expect(page.getByRole('heading', { name: screen === 'dashboard' ? 'My accounts' : 'Communication', exact: true })).toBeAttached();
       await expect(page.getByText('Maritime Logistics Corp', { exact: true }).first()).toBeVisible();
+      if (screen === 'dashboard') {
+        await expect(page.getByRole('table', { name: 'My accounts' }).getByRole('link', { name: 'Maritime Logistics Corp', exact: true })).toBeVisible();
+        await expect(page.getByRole('tab', { name: 'Assigned to me (12)', exact: true })).toBeVisible();
+      } else {
+        await expect(page.getByRole('link', { name: 'Edit Marine Cargo policy' })).toBeVisible();
+      }
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
       await page.screenshot({ path: testInfo.outputPath(screen + '-' + viewport.name + '.png'), fullPage: true, animations: 'disabled' });

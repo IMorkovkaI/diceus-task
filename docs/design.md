@@ -20,8 +20,12 @@ The source SVGs contain letter outlines. Manrope is the local typeface used to r
 | Border | `#313b54` |
 | Primary text | `#e5e7eb` |
 | Secondary text | `#a8b2c7` |
-| Links and primary actions | `#3b82f6` |
+| Blue chart marks, dots and outlines | `#3b82f6` |
+| Filled buttons with white labels | `#2f71dd` (hover `#2866c8`) |
+| Text links on dark panels | `#659bff` |
 | Positive, caution, adverse | `#3bb979`, `#fdd261`, `#b93b3b` |
+
+White button labels have a contrast ratio of 4.64:1 against their blue fill. Blue links on the raised panel reach 5.20:1. The green loss-ratio badge uses a darker fill (`#278150`) to keep its white number legible. [WCAG contrast criterion](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
 
 ## Components and shape
 
@@ -30,5 +34,7 @@ Outer cards use a 24 px radius and a one-pixel border. Navigation, quick actions
 ## Responsiveness and interaction
 
 Start with a single column. Introduce columns when each card can fit its contents. Keep wide data tables, the policy strip, and the navigation rail locally scrollable. Keep action labels readable on a phone.
+
+On wide desktops, the Work Queue, My accounts and Policies tables use column proportions measured from the reference headers. Native table layout gives longer account names and policy numbers room when the records change.
 
 Use native buttons, links, inputs, and dialogs. Show a visible focus ring, give icon controls names, and support Escape in transient surfaces. Selected queue tabs and navigation destinations expose their state to assistive technology. Keep loading, failed requests, validation errors, and empty results inside the section affected by the change.
