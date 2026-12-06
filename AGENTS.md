@@ -1,8 +1,6 @@
 # Description
-
-This assignment recreates two screens used by a commercial insurance underwriter. The Dashboard helps the underwriter triage work across accounts. The Account page brings one customer’s policies, compliance checks and broker correspondence together for a renewal review.
-
-Build both screens with standalone Angular components, dependency injection and SCSS. Use the seeded mock API for account records so a reviewer can change a policy premium, reload the page and see the updated total. The supplied SVGs set the desktop layout. [Dashboard reference](public/DASHBOARD.svg) · [Account reference](public/ACCOUNT.svg)
+This assignment recreates two screens used by a commercial insurance underwriter.
+Build both screens with standalone Angular components, dependency injection and SCSS. Use the seeded mock API for account records so a reviewer can change a policy premium, reload the page and see the updated total.
 
 ## Stack
 - Angular 21.2.8
