@@ -1,7 +1,10 @@
-## Description
-The project is standalone Angular app using best practices (routing, state, RxJS, forms, DI) and SCSS for styling.
+# Description
 
-# Stack
+This assignment recreates two screens used by a commercial insurance underwriter. The Dashboard helps the underwriter triage work across accounts. The Account page brings one customer’s policies, compliance checks and broker correspondence together for a renewal review.
+
+Build both screens with standalone Angular components, dependency injection and SCSS. Use the seeded mock API for account records so a reviewer can change a policy premium, reload the page and see the updated total. The supplied SVGs set the desktop layout. [Dashboard reference](public/DASHBOARD.svg) · [Account reference](public/ACCOUNT.svg)
+
+## Stack
 - Angular 21.2.8
 - Strict Typescript
 - Standalone components
@@ -10,8 +13,8 @@ The project is standalone Angular app using best practices (routing, state, RxJS
 - Angular Testing Library
 - Playwright
 
-## Requirements
-# Component-wise:
+# Requirements
+## Component-wise:
 1. Dashboard (main screen)
 • Navigation bar (active tab Dashboard)
 • Work Queue with tabs + table
@@ -28,7 +31,7 @@ The project is standalone Angular app using best practices (routing, state, RxJS
 - Winnability (graphs + recommendations)
 - Communication (messages, attachments, replies)
 - Policies Table (bottom section)
-# Features (Angular)
+## Features (Angular)
 - organize code into core, shared and feature-specific folders;
 - lazy-load Dashboard and Account feature routes;
 - scope state to the owning feature;
@@ -43,7 +46,7 @@ The project is standalone Angular app using best practices (routing, state, RxJS
 - testing: unit tests for components, services, pipes; Angular Testing Library - optimal case; e2e with Playwright;
 - use Mock API (json-server) with providing a seed.
 
-# Design system
+## Design system
 Analyze screenshots, establish design system, extract following into docs/design.md with following categories
 • layout
 • spacing
@@ -57,14 +60,14 @@ Analyze screenshots, establish design system, extract following into docs/design
 - Use shared design tokens
 - Do not introduce unrequested visual elements
 
-## Limitations
+# Limitations
 - Do not weaken TypeScript + ESLint settings;
 - Do not modify tests or evaluation thresholds to conceal defects;
 - Report incomplete requirements explicitly;
 - The project should be strictly structured (/core, /shared, /features);
 - All code, documentation must be in English;
 
-## Evaluation
+# Evaluation
 Use evaluation from /evals to calculate the quality of the solution based on:
 - functionality
 - Angular practices
@@ -79,7 +82,7 @@ Use evaluation from /evals to calculate the quality of the solution based on:
     • CI/DevEx/Polish — 5
 Use Playwright with screenshot capture for visual assesement of the components
 
-## Example of solution
+# Example of solution
 Example of UI displayed in /public (ACCOUNT.svg + DASHBOARD.svg). Guide through evaluation(/evals) to match the screenshots of Dashboard and Account.
 A task is complete only when its acceptance criteria are satisfied, relevant tests pass and no known regressions have been introduced.
 The solution itself should be deployed to Github and after to Vercel as diceus-task.

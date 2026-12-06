@@ -1,6 +1,8 @@
 # Underwriting workspace
 
-Arthur starts the day with 12 assigned tasks. The Dashboard shows his work queue, portfolio targets, market news, and accounts. Open **Maritime Logistics Corp** to follow a renewal from the account summary down to its policies and broker correspondence.
+This Angular demo follows a commercial insurance underwriter from the morning work queue to a policy renewal. Arthur starts on the Dashboard with 12 assigned tasks. He can check the portfolio’s loss ratio against its target or look up an account by name, broker, or line of business.
+
+Open **Maritime Logistics Corp** to see what’s due before renewal. The account flags an outstanding marine survey and lists expiring and renewal premiums side by side. Edit the Marine Cargo premium or reply to a broker’s message, then reload to see your changes.
 
 [Live Dashboard](https://diceus-task.vercel.app/dashboard) · [Maritime Logistics account](https://diceus-task.vercel.app/accounts/maritime) · [GitHub repository](https://github.com/IMorkovkaI/diceus-task)
 
@@ -66,4 +68,4 @@ The two reference SVGs determine the desktop layout. Manrope supplies the typefa
 
 Quick actions create work items or attach a document for review. The Broker, Organization, and Admin destinations are disabled because their screens fall outside the assignment. A production rollout would need authenticated users and a real policy system in place of the demo role and seeded API.
 
-OpenAI Codex helped inspect the supplied PDF and SVGs, implement the Angular components and API, write tests, and draft this README. Playwright and Chromium supplied the browser checks and screenshot captures.
+OpenAI Codex helped interpret the assignment brief and reference screens, implement the Angular components and API, write tests, and draft this README. Playwright and Chromium supplied the browser checks and screenshot captures.
