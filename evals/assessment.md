@@ -9,8 +9,12 @@
 | Forms & Validation | 15/15 | The policy editor checks premiums, date order, and policy numbers. Its asynchronous duplicate check excludes the current policy on edit. Unit and browser tests verify rollback after a failed save and preservation of the draft. [Account tests](../src/app/features/account/account.spec.ts) · [Browser tests](../e2e/policies-and-replies.spec.ts) |
 | UI/UX & A11y | 13/15 | All six captures fit their viewport widths. Tests cover arrow-key queue selection, focus restoration, direct editor links, and filter restoration. Native controls are usable by keyboard. Small white labels on the reference blue have a calculated contrast of 3.68 to 1. Font metrics and some table column widths visibly differ from the originals. [Design notes](../docs/design.md) |
 | Code Quality | 14/15 | The Angular app builds with strict compiler settings and the original bundle budgets. ESLint passes for the app and browser tests. The JavaScript mock API has runtime checks and tests, but sits outside the lint target. [Compiler settings](../tsconfig.json) · [Lint configuration](../eslint.config.mjs) |
-| Testing | 9/10 | All 18 Angular tests, six mock API tests, and seven Playwright tests passed locally. The browser suite runs in Chromium. Screenshot comparison is manual, so CI can catch layout overflow without catching every discrepancy in color or spacing. [Browser coverage](../e2e/workspace.spec.ts) |
+| Testing | 9/10 | All 18 Angular tests, six mock API tests, and eight Playwright tests passed locally. The browser suite runs in Chromium. Screenshot comparison is manual, so CI can catch layout overflow without catching every discrepancy in color or spacing. [Browser coverage](../e2e/workspace.spec.ts) · [Delayed mobile navigation](../e2e/dashboard-fragments.spec.ts) |
 | CI/DevEx/Polish | 5/5 | The repository has a lockfile, a reproducible seed, documented startup commands, a public application link, and an Ubuntu workflow that runs lint, tests, build, and Playwright on pushes and pull requests. The workflow retains screenshot artifacts. [README](../README.md) · [Workflow](../.github/workflows/checks.yml) |
+
+## Production verification
+
+The public demo passed a browser test that edits a policy, reloads the account, posts a reply, and verifies that the reply survives another reload. A second browser context saw the original policy premium. The same workflow on GitHub Actions also checks linting, compilation, the mock API, and browser behavior. [Live demo](https://diceus-task.vercel.app/dashboard) · [CI runs](https://github.com/IMorkovkaI/diceus-task/actions/workflows/checks.yml)
 
 ## Visual review
 

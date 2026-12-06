@@ -1,8 +1,8 @@
-import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
-import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { catchError, combineLatest, distinctUntilChanged, map, Observable, of, startWith, Subject, switchMap } from 'rxjs';
+import { DatePipe, ViewportScroller } from '@angular/common';
+import { afterRenderEffect, ChangeDetectionStrategy, Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink, Scroll } from '@angular/router';
+import { catchError, combineLatest, distinctUntilChanged, filter, map, Observable, of, startWith, Subject, switchMap } from 'rxjs';
 import { NotificationsService } from '../../core/notifications.service';
 import { SessionService } from '../../core/session.service';
 import { WorkspaceEvents } from '../../core/workspace-events.service';
@@ -36,6 +36,9 @@ export class Dashboard {
   private readonly notices = inject(NotificationsService);
   private readonly params = toSignal(this.route.queryParamMap, { initialValue: this.route.snapshot.queryParamMap });
   private readonly detailDialog = viewChild.required<ElementRef<HTMLDialogElement>>('detailDialog');
+  private readonly goalsPanel = viewChild(PortfolioGoals);
+  private readonly pendingAnchor = signal<string | null>(null);
+  private readonly viewport = inject(ViewportScroller);
   readonly session = inject(SessionService);
   readonly action = signal<DashboardAction | null>(null);
   readonly selected = signal<WorkItem | null>(null);
@@ -61,6 +64,23 @@ export class Dashboard {
     toObservable(this.query).pipe(distinctUntilChanged((a, b) => JSON.stringify(a) === JSON.stringify(b))),
     toObservable(this.events.accountsRevision), this.accountRetry.pipe(startWith(undefined)),
   ]).pipe(switchMap(([query]) => load(this.api.accounts(query)))), { initialValue: { status: 'loading', data: null } as const });
+
+  constructor() {
+    this.router.events.pipe(filter(event => event instanceof Scroll), takeUntilDestroyed())
+      .subscribe(({ anchor, position }) => {
+        // Back/Forward has its own saved scroll position. A new fragment may need
+        // to wait for the overview grid above the accounts table to enter the DOM.
+        this.pendingAnchor.set(!position && !this.goalsPanel() ? anchor : null);
+      });
+
+    afterRenderEffect(() => {
+      const anchor = this.pendingAnchor();
+      if (anchor && this.goalsPanel() && this.route.snapshot.fragment === anchor) {
+        this.viewport.scrollToAnchor(anchor);
+        this.pendingAnchor.set(null);
+      }
+    });
+  }
 
   change(params: QueryChange): void {
     void this.router.navigate([], { relativeTo: this.route, queryParamsHandling: 'merge', queryParams: params });
